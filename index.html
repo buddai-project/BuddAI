@@ -1429,7 +1429,7 @@ function detail(kind, x) {
       const box = node("div", "", "piece");
       if (ps.length > 1) box.append(picture(p, x.name));
       box.append(
-        node("p", garment ? p.photo_type : "Original inspiration", "piecebody"),
+        node("p", garment ? p.photo_type : p.notes?.startsWith(studioPrefix) ? "Studio cover" : "Original inspiration", "piecebody"),
       );
       if (garment && p.photo_type === "actual")
         box.append(btn("Refine photograph", () => refine(p, x)));
@@ -1484,6 +1484,7 @@ async function savePhoto(
   gen,
   uid,
   approvedDisplay = null,
+  studioNote = null,
 ) {
   if (
     !uid ||
@@ -1557,7 +1558,7 @@ async function savePhoto(
             photo_type: type === "Actual garment" ? "actual" : "reference",
             approved: true,
           }
-        : { look_id: id }),
+        : { look_id: id, ...(studioNote ? {notes:studioNote} : {}) }),
     };
     insertStarted = true;
     const r = await db
@@ -1941,7 +1942,76 @@ function intelligentImport() {
   };
 }
 
+const studioPrefix="DrAIn studio 52 / ";
+let studioBusy=false;
+async function studioPanel(d){
+ const uid=userId, gen=generation, host=node("section","","detailpanel");
+ if(!uid||!looks.length)return;
+ host.hidden=true;d.append(host);
+ const current=()=>uid===userId&&generation===gen&&host.isConnected;
+ const msg=node("p","","muted"), progress=node("progress",""), info=node("p","");
+ msg.setAttribute("role","status"); progress.hidden=true;progress.style.width="100%";
+ const apply=btn("Apply all 52 covers",start);
+ host.append(node("h3","Lookbook covers"),info,apply,progress,msg);
+ const tag=r=>studioPrefix+r.sha256;
+ const done=r=>inspirationPhotos.some(p=>p.look_id===r.look_id&&p.notes===tag(r));
+ let rows=[];
+ async function refresh(){
+  const q=await db.from("drain_cover_queue").select("look_id,look_name,sha256").eq("user_id",uid).order("look_id");
+  if(!current())return;
+  if(q.error)throw q.error;
+  rows=q.data;
+  if(!rows.length)return;
+  host.hidden=false;
+  if(rows.length!==52||rows.some(r=>!looks.some(l=>l.look_id===r.look_id&&l.name===r.look_name)))throw Error("Cover list differs from this collection. Check look IDs and names before importing.");
+  const saved=rows.filter(done).length;
+  info.textContent=profileName+" · "+saved+" of "+rows.length+" studio covers saved. Earlier inspiration photographs stay in each look.";
+  apply.disabled=studioBusy||saved===rows.length;
+  apply.textContent=saved===rows.length?"All covers saved":saved?"Resume remaining covers":"Apply all 52 covers";
+ }
+ function fail(e){if(current()){host.hidden=false;apply.disabled=true;msg.textContent=(e.message||"Could not check covers.")+" Reopen Manage to retry."}}
+ async function start(){
+  if(!current()||studioBusy||!rows.length)return;
+  studioBusy=true;apply.disabled=true;
+  progress.max=rows.length;progress.value=rows.filter(done).length;progress.hidden=false;
+  const failed=[];
+  try{
+   // Re-read on each run, including after a lost response or an import on another device.
+   const check=await db.from("inspiration_photos").select("*").eq("user_id",uid).like("notes",studioPrefix+"%");
+   if(!current())return;
+   if(check.error)throw check.error;
+   inspirationPhotos=inspirationPhotos.filter(p=>!p.notes?.startsWith(studioPrefix)).concat(check.data);
+   for(const r of rows){
+    if(!current())return;
+    if(done(r))continue;
+    msg.textContent="Saving "+r.look_id+" · "+r.look_name+". Keep this page open.";
+    try{
+     const result=await db.from("drain_cover_queue").select("jpeg").eq("user_id",uid).eq("look_id",r.look_id).single();
+     if(!current())return;
+     if(result.error)throw result.error;
+     const bytes=Uint8Array.from(atob(result.data.jpeg),s=>s.charCodeAt(0));
+     const file=new File([bytes],r.look_id+".jpg",{type:"image/jpeg"});
+     if(await digest(file)!==r.sha256)throw Error("Image verification failed");
+     if(!current())return;
+     await savePhoto("look",r.look_id,file,"Reference photograph",node("p",""),gen,uid,null,tag(r));
+    }catch(e){failed.push(r.look_id+" ("+(e.message||"upload failed")+")")}
+    progress.value=rows.filter(done).length;
+    if(failed.length>=3)break;
+   }
+   if(!current())return;
+   progress.value=rows.filter(done).length;
+   msg.textContent=failed.length?"Paused or incomplete. Retry remaining covers. "+failed.join(", "):"Saved all 52 covers. Open Lookbook to view them.";
+  }catch(e){fail(e)}
+  finally{
+   studioBusy=false;
+   if(current())await refresh().catch(fail);
+  }
+ }
+ await refresh().catch(fail);
+}
+
 function manage(d) {
+  studioPanel(d);
   d.append(btn("Wardrobe Insights", insights),btn("Export private account snapshot",snapshot231));photoTools(d);
   d.append(btn("Intelligent catalogue import", intelligentImport));
   d.append(
