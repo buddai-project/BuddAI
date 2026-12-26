@@ -43,6 +43,56 @@ body[data-theme="champagne"]{--navy:#57443F;--ivory:#F6F0EB;--gold:#E4CBB2;--lin
 .lookDetail .visualTabs{flex-wrap:wrap}.lookDetail .visualTabs button{padding:11px;font-size:14px}
 .lookDetail .detailgrid>*{min-width:0}
 @media(max-width:680px){.lookCollection .collectionMetrics button{flex-direction:column;gap:2px;padding:6px;text-align:center}.lookCollection .collectionMetrics span{font-size:11px}.lookCollection .filters{grid-template-columns:1fr!important}.choiceActions button{flex:1 1 auto}.choiceActions button:first-child{flex-basis:100%}}
+.lookDetail .compactTop,.pickLine,.pickAlternatives,.pickTools,.extraTitle label,.garmentChoice,.chosenExtra,.chooserResults button{display:flex;align-items:center;gap:8px}
+.lookDetail .compactTop,.pickLine,.chosenExtra,.chooserResults button{justify-content:space-between}
+.compactTop{flex-wrap:wrap;margin-bottom:10px}.compactTop h2{margin:0;font-size:29px}.compactTop button,.pickTools button,.resetPick,.pickPlus,.extraTile button{background:transparent;color:var(--navy);border:0;padding:7px;font-size:14px;min-height:40px}
+.compactTop .state{margin-left:auto}.lookDetail>.detailpanel{padding:16px}.lookDetail .detailgrid{grid-template-columns:35% minmax(0,1fr);gap:2.5%}
+.lookDetail .lookVisual .visualTabs button{flex:1 1 auto;font-size:13px;padding:9px 5px;min-height:40px}
+.lookDetail .lookVisual>div:nth-child(2)>.photo{margin:auto;max-width:400px;width:100%;aspect-ratio:4/5;max-height:500px;height:auto}
+.lookDetail .lookVisual>div:nth-child(2)>.photo img{object-fit:contain;padding:0}
+.lookVisual>p{font-size:13px;margin:7px 0;text-align:center}
+.lookVisual .comboLinks{justify-content:center;margin:6px 0}
+.lookVisual .comboLinks button{border-radius:24px;min-height:40px;padding:7px 12px}
+.pickLine h3{margin:0;font-size:24px}.resetPick{text-decoration:underline;text-underline-offset:3px}
+.pickCols{display:grid;grid-template-columns:14% minmax(0,1fr) minmax(0,1.12fr);gap:9px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.pickHead small,.extraTitle small,.extraTile small{color:#76613e;font-size:11px;letter-spacing:.09em}
+.pickCategory{font-size:14px;overflow-wrap:anywhere}
+.pickStack{flex:1;min-width:0;display:grid;gap:5px}
+.garmentChoice{padding:5px;min-height:67px;text-align:left;width:100%;min-width:0;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:14px;line-height:1.22;position:relative;padding-right:26px}
+.garmentChoice:after{content:"";width:16px;height:16px;border-radius:50%;border:1px solid #b9b9ad;position:absolute;right:6px;top:calc(50% - 9px)}
+.garmentChoice[aria-pressed=true],.extraTile .chosenExtra{border-color:#497460;background:#f2f7f3}
+.garmentChoice[aria-pressed=true]:after{content:"✓";background:#34614e;color:white;font:bold 12px/16px Arial;text-align:center;border-color:#34614e}
+.garmentChoice:disabled:after{display:none}.garmentChoice:disabled{opacity:.7}
+.pickText{min-width:0;overflow-wrap:anywhere}.pickText>span{display:block;font-size:11px;margin-top:4px;color:#526457}
+.pickThumb{width:44px;height:55px;flex:none;border-radius:5px;overflow:hidden;background:#f1eee7;display:grid;place-items:center;color:#756344;font:16px Georgia;pointer-events:none}
+.pickThumb .photo{width:44px;height:55px;aspect-ratio:auto}.pickThumb .photo>*:not(img){display:none}.pickThumb .photo img{object-fit:contain;width:100%;height:100%;padding:0}
+.pickStack+.pickPlus{background:#f8f7f3;font-size:21px;min-width:40px;min-height:44px;padding:3px}
+.mobileRole{display:none}.extraTitle{margin:8px 0}.extraTitle label{font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.extraTitle input{appearance:none;padding:0;border:0;margin:0;background:#9faeb3;border-radius:20px;width:40px;height:24px;position:relative}
+.extraTitle input:checked{background:#37634e}.extraTitle input:before{content:"";width:18px;height:18px;border-radius:50%;position:absolute;top:3px;left:3px;background:white}.extraTitle input:checked:before{left:19px}
+.extraGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:7px}
+.extraTile{background:#faf9f5;border:1px solid var(--line);border-radius:9px;padding:7px;min-width:0}.extraTile button{width:100%;padding:5px;overflow-wrap:anywhere}
+.extraTile .chosenExtra{color:#28583f}.chosenExtra strong{font-size:20px}
+.pickFooter{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.pickFooter button{padding:13px 18px;flex:none}
+.pickSummary strong{font:19px Georgia}.pickSummary span{display:block;font-size:13px;color:#53616a;margin-top:3px}
+.pickTools{justify-content:flex-end;flex-wrap:wrap}.pickTools button{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+dialog.itemChooser{padding:20px;width:min(460px,94vw);max-height:90dvh;border:1px solid var(--line);border-radius:15px;color:var(--navy)}
+.itemChooser::backdrop{background:#132d437d}.itemChooser h3{margin-top:6px}.chooserResults{max-height:42vh;overflow:auto}
+.chooserResults button{width:100%;background:white;color:var(--navy);border:0;border-bottom:1px solid var(--line);padding:13px 7px}.chooserResults small{white-space:nowrap}.chooserResults button:hover{background:#faf5e8}
+.lookDetail .lookNotes{margin:12px 0}.lookDetail .lookNotes summary{cursor:pointer}
+@media(max-width:1170px){.lookDetail .detailgrid{grid-template-columns:30% minmax(0,1fr);gap:2%}.pickCols{gap:6px}.garmentChoice,.pickCategory{font-size:13px}.garmentChoice{gap:5px}.pickThumb,.pickThumb .photo{width:36px;height:49px}.lookDetail>.detailpanel{padding:12px}.pickAlternatives{gap:4px}}
+@media(max-width:930px){.lookDetail .detailgrid{grid-template-columns:minmax(0,1fr);gap:10px}.lookDetail .lookVisual>div:nth-child(2)>.photo{max-height:285px;width:auto;max-width:100%;height:285px}.lookDetail .outfitComposition{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}}
+@media(max-width:650px){.pickCols{grid-template-columns:repeat(2,minmax(0,1fr))}.pickHead{display:none}.pickCategory{grid-column:1/-1}.mobileRole{display:block;font-size:9px;letter-spacing:.05em;margin-bottom:5px}.garmentChoice{display:block;padding:7px}.pickThumb{margin-bottom:6px}.garmentChoice:after{top:10px}.pickAlternatives{display:block}.pickStack+.pickPlus{width:100%;font-size:14px;margin-top:4px}.pickStack+.pickPlus:after{content:" Add alternative"}.pickLine{flex-wrap:wrap}.pickLine h3{font-size:19px}.pickFooter button{font-size:14px}.compactTop h2{font-size:24px}.pickTools{justify-content:start;gap:0}.pickTools button{padding:5px}.pickStack{grid-template-columns:minmax(0,1fr)}}
+.extraTile{position:relative}.extraTile button.addAnother{position:absolute;right:2px;top:0;width:42px;min-height:32px;font-size:20px;padding:0}
+.extraTile:has(.addAnother) small{display:block;min-height:24px;padding-right:34px}
+@media(min-width:931px) and (max-height:820px){
+ .lookDetail .pickRow{padding:3px 0}.lookDetail .garmentChoice{min-height:58px}.pickThumb,.pickThumb .photo{height:46px}
+ .extraTitle{margin:2px 0}.pickFooter{margin-top:6px;padding-top:6px}
+ .lookDetail .lookVisual>div:nth-child(2)>.photo{max-height:385px;max-width:308px}
+ .lookDetail .compactTop{margin-bottom:3px}
+}
+.lookDetail .cropThumb .photo{position:relative}
+.lookDetail .cropThumb .photo img{position:absolute;max-width:none;max-height:none;width:var(--scale);height:auto;left:calc(50% + var(--x));top:calc(50% + var(--y));transform:translate(-50%,-50%);padding:0}
 </style><style>.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}.shoppingEdit .shopgrid>.detailpanel,.shoppingEdit .wishlistGrid>.detailpanel{display:flex;flex-direction:column;min-width:0;margin:0;padding:14px;gap:8px}.shoppingEdit .shopgrid .garmentframe,.shoppingEdit .shopgrid .photo{height:auto;aspect-ratio:4/3;min-height:0;overflow:hidden}.shoppingEdit .shopgrid .photo img{width:100%;height:100%;object-fit:contain}.shoppingEdit .shopgrid .garmentframe>small{display:none}.shoppingEdit .shopgrid h3{font-size:17px;margin:0;min-height:2.4em}.shoppingEdit .shopgrid p{margin:0;font-size:13px}.shoppingEdit .shopActions{display:flex;gap:6px;align-items:center;margin-top:auto}.shoppingEdit .shopActions button{padding:9px 10px;min-height:38px;font-size:13px}.shoppingEdit .shopActions button:first-child{flex:1}.shoppingEdit .shopTabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.shoppingEdit .shopTabs button:not(.active){background:white;color:#183347;border:1px solid #ded9cf}.shoppingEdit [hidden]{display:none!important}.shoppingEdit dialog{border:1px solid #ded9cf;border-radius:12px;padding:24px;width:min(520px,90vw);max-height:85vh;overflow:auto;color:#183347}.shoppingEdit dialog::backdrop{background:#18334788}.shoppingEdit .retailerRow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}.shoppingEdit .retailerRow a{color:#183347}.shoppingEdit .shopActions details{position:relative}.shoppingEdit .shopActions details[open]{z-index:2}.shoppingEdit .shopActions details>div{position:absolute;right:0;min-width:160px;background:white;padding:8px;box-shadow:0 4px 20px #0002;border-radius:8px}.shoppingEdit .shopActions details button{width:100%;margin:3px 0}@media(max-width:850px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:1fr}}
 body[data-theme="champagne"]{--navy:#57443F;--ivory:#F6F0EB;--gold:#E4CBB2;--line:#DED0C6}body[data-theme="champagne"] header,body[data-theme="champagne"] .brandhero{background:#57443F}body[data-theme="champagne"] button:not(.brandtile){background:#705851;border-color:#9B8074}body[data-theme="champagne"] #globalnav button[aria-current]{background:#94766B;color:white}body[data-theme="champagne"] #heroPhoto{background-image:none;background-color:#EDE4DC}body[data-theme="champagne"] .brandtile img{display:none}body[data-theme="champagne"] .brandtile{background:linear-gradient(135deg,#F7EFE8,#D8C3B5);color:#57443F;min-height:150px;justify-content:center}body[data-theme="champagne"] .brandtile strong,body[data-theme="champagne"] .brandtile span{color:#57443F} .profileChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.profileChoices button{display:grid;gap:8px;min-height:100px}.profileChoices button:last-child{background:#57443F}.profileChoices button[aria-pressed=true]{outline:3px solid #C4A46C}.profileChoices strong{font:24px Georgia}.profileChoices small{color:#F6F0EB}#activeProfile{color:var(--ivory);font-size:14px;margin-right:12px}.accountActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}#login{max-width:580px}body[data-theme="champagne"] .hero{background:transparent}
 .collectionGallery .piece{display:flex;flex-direction:column}.collectionGallery .piecebody{display:flex;flex-direction:column;flex:1}.collectionGallery .garmentMeta{margin-top:auto;min-height:1.4em;padding-top:6px}.sharePick{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #ddd}.sharePick input{width:auto}.sharePick img{width:65px;height:80px;object-fit:contain}.shareDialog{max-width:min(720px,90vw);max-height:85vh;overflow:auto}.shareDialog .toolbar{flex-wrap:wrap}</style><style>.dressGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:12px 0}.dressGrid .piece{display:flex;flex-direction:column;padding:8px;gap:6px}.dressGrid .piece button{margin-top:auto}.dressGrid .piece strong{font-size:14px}.dressGrid .piece label{font-size:12px}.dressTools,.shoppingEdit .wishTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dressTools input,.shoppingEdit .wishTools input{flex:1 1 180px;min-width:120px}.dressTools select,.shoppingEdit .wishTools select{width:auto;flex:0 1 auto}.shoppingEdit .wishTools button{white-space:nowrap;width:auto;flex:0 0 auto}.shoppingEdit .wishlistGrid>.detailpanel{min-width:0;gap:6px}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:210px;min-height:0;aspect-ratio:auto}.shoppingEdit .wishlistGrid img{object-fit:contain}.shoppingEdit .wishlistGrid h3{min-height:2.5em;margin:0}.shoppingEdit .wishlistGrid p{margin:4px 0}.shoppingEdit .wishlistGrid .toolbar{margin-top:auto;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}.shoppingEdit .wishlistGrid .toolbar button{width:auto;white-space:nowrap}@media(max-width:1000px){.dressGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.dressGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:150px}}</style></head><body><header><div class="headrow"><div><h1>DR<span style="color:#C4A46C">AI</span>N</h1><p>Life, intelligently curated.</p></div><div class="accountActions"><span id="activeProfile" hidden></span><button id="logout" hidden>Switch collection / sign out ↗</button></div></div><nav id="globalnav" hidden aria-label="Main navigation"></nav></header><main><section id="login" class="tile"><h2>Choose your collection</h2><p>Two personal spaces. One beautifully curated life.</p><div class="profileChoices"><button id="chooseAdrian" type="button"><strong>Adrian</strong><small>The Gentleman’s Edit</small></button><button id="chooseTania" type="button"><strong>Tania</strong><small>The Lady’s Edit</small></button></div><p id="profileHint">Select a collection, then sign in with its own account.</p><form id="form" method="post" autocomplete="on"><label>Email<input id="email" name="username" autocapitalize="none" type="email" autocomplete="username" required></label><label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label><label><input type="checkbox" id="remember"> Remember me on this private device</label><small>Apple Passwords can autofill your saved login using Face ID on compatible devices.</small><button id="signin">Sign in</button></form></section><p id="status" role="status"></p><section id="app" hidden><div class="eyebrow">Personal wardrobe &amp; styling companion · Version 2.3.1</div><h2 id="welcome">Welcome to DrAIn</h2><section class="hero"><div class="brandhero"><div class="herocopy"><small>Your personal style companion</small><h2>Style, with intention.</h2><p>A considered wardrobe. A distinctive personal style.<br>A life intelligently curated.</p></div><div id="heroPhoto"></div></div><div id="stats" hidden></div><h2 class="collectiontitle">Your personal collection</h2><div class="grid modules" id="modules"></div></section><div id="detail" hidden></div></section><footer>DrAIn · V2.3.1 · The Virtual Fitting Room</footer></main>
@@ -199,6 +249,7 @@ async function load(user) {
   status("Connected to your private catalogue.");
 }
 function release() {
+  studioDownloads.clear();
   for (const u of urls) URL.revokeObjectURL(u);
   urls.clear();
 }
@@ -499,6 +550,17 @@ function garmentPicture(x, mode) {
   );
   return el;
 }
+const studioDownloads=new Map();
+function fetchPicture(path,studio){
+  const get=()=>db.storage.from("buddai-photos").download(path);
+  if(!studio)return get();
+  const key=userId+"|"+path;
+  if(!studioDownloads.has(key)){
+    if(studioDownloads.size>=6)studioDownloads.delete(studioDownloads.keys().next().value);
+    studioDownloads.set(key,get());
+  }
+  return studioDownloads.get(key);
+}
 function picture(p, label, fallback=null) {
   const el = node("div", "", "photo");
   el.append(
@@ -510,9 +572,7 @@ function picture(p, label, fallback=null) {
     const g = generation,
       v = view;
     if (path?.startsWith(userId + "/"))
-      db.storage
-        .from("buddai-photos")
-        .download(path)
+      fetchPicture(path,p.notes?.startsWith(studioPrefix))
         .then(({ data, error }) => {
           if (g !== generation || v !== view || !el.isConnected) return;
           if (error || !data || !/^image\/(jpeg|png|webp)$/.test(data.type)) {
@@ -1468,6 +1528,13 @@ function detail(kind, x, preset=null, original=false,resume=null) {
     node("p", x.description || x.notes || ""),
   );
   if (!garment) {
+    const top=node("div","","compactTop"),notes=node("details","","lookNotes");
+    const heading=d.querySelector("h2"),back=d.querySelector("button");
+    top.append(back,heading,node("small",id+" · "+(x.parent_look_id?"Variation":"Signature")),statusMark(availability(x)));
+    d.prepend(top);
+    notes.append(node("summary","Original look details"),info.lastChild);
+    info.replaceChildren();
+    visual.append(notes);
     if(preset)info.append(btn("View original "+preset.name+" and history",()=>detail("look",preset,null,true)));
     if(original&&foldedInto(x))info.append(btn("Configure in "+foldedInto(x).name,()=>detail("look",x)));
     buildChoices(info,x,visual,board,preset,resume);
@@ -1511,6 +1578,10 @@ function detail(kind, x, preset=null, original=false,resume=null) {
   info.append(wearSummary(garment, id));
   if (garment && owned(id) && x.wearability!=="archived") info.append(btn("Record garment worn", () => wearForm(null, x)));
   panel.append(g);
+  if(!garment){
+    const notes=visual.querySelector(".lookNotes");
+    panel.append(notes);
+  }
   if (!garment) {
     panel.append(board);
   }
@@ -3196,110 +3267,240 @@ function matchingLook(l,picks){
  return [l,...combinations(l)].find(v=>signatureOf(essential(v).map(c=>c.item_id))===key);
 }
 function buildChoices(info,l,visual,fold,initial,resume){
- const presets=combinations(l),controls=node("div","","outfitPicker"),list=node("div",""),
- summary=node("p","","choiceSummary"),actions=node("div","","choiceActions");
- summary.setAttribute("aria-live","polite");
- let picks=resume?.picks||chooseSet(l,initial),extras=new Set(resume?.extras||[]);
- const choices=new Map();
- const quick=node("div","","comboLinks");
+ const zone=node("div","","compactPicker"),rows=node("div"),extra=node("div","","extraGrid"),
+ quick=node("div","","comboLinks"),summary=node("div","","pickSummary"),toggle=node("input"),
+ review=btn("",()=>wearForm(l,null,snapshot())),title=node("div","","pickLine");
+ let picks=resume?.picks||chooseSet(l,initial);
+ const extras=new Set(resume?.extras||[]),cards=[];
+ const ids=()=>[...new Set([...essential(l).map(c=>picks.get(c)).filter(wearable),...extras])];
+ const snapshot=()=>({ids:ids(),extras:[...extras],picks:new Map(picks),initial,expanded:toggle.checked});
+ const cat=id=>garmentBy(id)?.category||"Other";
+ const multi=c=>/accessor|jewel/i.test(c);
+ const names={Jackets:"Jacket",Shirts:"Shirt",Accessories:"Accessory"};
+ const label=c=>names[c]||c;
+ // Crop only the known, reviewed covers. Never guess coordinates on a replacement.
+ const crops={
+  "JK-02":["020","f4281ba303753018",60,96,1.88],
+  "KN-01":["020","f4281ba303753018",59,217,1.78],
+  "KN-02":["021","8871e3fc04412961",60,216,1.92],
+  "TR-05":["020","f4281ba303753018",60,349,2.15],
+  "FW-01":["020","f4281ba303753018",337,318,2.17],
+  "FW-02":["022","c8d28fb887f201ad",337,318,2.17]
+ };
+ function thumbnail(id){
+   if(!reviewed.has("020")||!crops[id])return wardrobeThumb(id);
+   const [key,tag,x,y,k]=crops[id],p=photos("look",key).find(v=>v.notes?.startsWith(studioPrefix+tag));
+   if(!p||!(p.display_path||p.original_path)?.startsWith(userId+"/"))return wardrobeThumb(id);
+   const el=node("span","","pickThumb cropThumb");
+   el.style.setProperty("--scale",320/k+"px");
+   el.style.setProperty("--x",(.8*(200-x)/k)+"px");
+   el.style.setProperty("--y",(.8*(250-y)/k)+"px");
+   el.append(picture(p,labelOf(id),()=>el.replaceWith(wardrobeThumb(id))));
+   return el;
+ }
+ function wardrobeThumb(id){
+
+   const frame=node("span","","pickThumb"),ps=photos("garment",id);
+   const pref=garmentBy(id)?.preferred_photo==="reference"?"reference":"actual";
+   const photo=ps.find(p=>p.photo_type===pref)||ps[0];
+   const fallback=()=>frame.replaceChildren(node("span",id.split("-")[0]));
+   if(photo&&(photo.display_path||photo.original_path)?.startsWith(userId+"/")){
+     const image=picture(photo,labelOf(id),fallback);
+     image.setAttribute("aria-hidden","true");
+     frame.append(image);
+   }else fallback();
+   return frame;
+ }
+ function selectSlot(c,id){
+   const old=picks.get(c);
+   if(c.optional)extras.delete(old);
+   picks.set(c,id);
+   if(c.optional)extras.add(id);
+   paint(true);
+ }
+ function chooser(category,c=null){
+   const dlg=node("dialog","","itemChooser"),q=node("input"),results=node("div","","chooserResults"),msg=node("p","","muted");
+   const cancel=btn("Cancel",()=>dlg.close()),uid=userId,g=generation;
+   const valid=()=>uid===userId&&g===generation&&dlg.isConnected&&dlg.open;
+   dlg.setAttribute("aria-label",c?"Approve alternative":"Add optional piece");
+   q.type="search";q.placeholder="Search by name or ID";q.setAttribute("aria-label",q.placeholder);
+   const eligible=items.filter(i=>i.category===category&&wearable(i.item_id)&&!extras.has(i.item_id)&&
+      ![...picks.values()].includes(i.item_id)&&!slots(l).some(s=>s.item_id===i.item_id)&&
+      (!c||!alternatives(c).includes(i.item_id)));
+   let busy=false;
+   dlg.oncancel=e=>{if(busy)e.preventDefault()};
+   dlg.onclose=()=>dlg.remove();
+   function fill(){
+     results.replaceChildren();
+     const query=q.value.trim().toLowerCase();
+     for(const item of eligible.filter(i=>(i.name+" "+i.item_id).toLowerCase().includes(query))){
+       const id=item.item_id;
+       const b=btn("",()=>{
+         if(busy||!valid())return;
+         if(!c){
+           const linked=slots(l).find(s=>s.optional&&alternatives(s).includes(id));
+           dlg.close();
+           if(linked)selectSlot(linked,id);else {extras.add(id);paint(true)}
+           return;
+         }
+         const confirm=btn("Approve and select",async()=>{
+           if(busy||!valid())return;
+           busy=q.disabled=cancel.disabled=confirm.disabled=true;
+           msg.textContent="Saving approval…";
+           try{
+             await approveAlt(c,id,false,false);
+             if(!valid())return;
+             dlg.close();
+             if(c.optional)extras.delete(picks.get(c));
+             picks.set(c,id);if(c.optional)extras.add(id);
+             detail("look",l,initial,!!foldedInto(l),snapshot());
+           }catch(e){
+             if(valid()){msg.textContent=e.message;busy=q.disabled=cancel.disabled=confirm.disabled=false}
+           }
+         });
+         results.replaceChildren(node("strong",item.name+" · "+id),node("p","Save as an approved alternative to "+labelOf(c.item_id)+" for "+l.name+"?"),confirm,btn("Choose another",fill));
+       });
+       b.append(node("span",item.name),node("small",id));results.append(b);
+     }
+     if(!results.children.length)results.append(node("p","No other wearable pieces match this selection."));
+     results.scrollTop=0;
+   }
+   q.oninput=fill;
+   dlg.append(node("small",category),node("h3",c?"Add alternative":"Add optional piece"),q,results,msg,cancel);
+   msg.textContent=c?"Choose a piece to review before approving.":"For this outfit only. The saved look stays unchanged.";
+   zone.append(dlg);fill();dlg.showModal();
+ }
+ const presets=combinations(l);
  if(presets.length){
-   quick.append(node("small","Named combinations"));
-   for(const a of presets){
-     const b=btn(a.look_id+" · "+a.name,()=>{picks=chooseSet(l,a);extras.clear();paint(true)});
-     b.dataset.combo=a.look_id;
-     quick.append(b);
+   for(const a of [l,...presets]){
+     const b=btn(a.look_id+" · "+a.name,()=>{
+       picks=chooseSet(l,a===l?null:a);paint(true);
+     });
+     b.dataset.combo=a.look_id;quick.append(b);
    }
+   visual.append(quick);
  }
- const reset=btn(essential(l).some(c=>!wearable(c.item_id)&&chosenFor(c))?"Reset to available defaults":"Reset to original",()=>{picks=chooseSet(l);extras.clear();paint(true)});
- reset.className="quietChoice";
- const selected=()=>Array.from(new Set([...essential(l).map(c=>picks.get(c)).filter(wearable),...extras]));
- const record=btn("",()=>wearForm(l,null,{ids:selected(),picks:new Map(picks),extras:[...extras],initial}));
- const variation=btn("Save as new variation",()=>{
-   const chosen=[...picks].map(([c,id])=>[id,!!c.optional]);
-   const match=matchingLook(l,picks);
-   if(match&&match!==l)for(const c of slots(match))if(c.optional&&!chosen.some(([id])=>id===c.item_id))chosen.push([c.item_id,true]);
-   for(const id of extras)if(!chosen.some(([v])=>v===id))chosen.push([id,true]);
-   dressingRoom(null,l,false,new Map(chosen));
+ const reset=btn(essential(l).some(c=>!wearable(c.item_id)&&chosenFor(c))?"Reset to available defaults":"Reset to original",()=>{
+   picks=chooseSet(l);extras.clear();paint(true);
  });
- actions.append(record,variation,btn("Edit existing look",()=>dressingRoom(null,l,true)));
- const extraBox=node("div","","optionalChoices");
- function paint(update){
-   const match=matchingLook(l,picks),changes=[...picks].filter(([c,id])=>id!==c.item_id);
-   const optional=[...picks].filter(([c])=>c.optional).map(([,id])=>id);
-   if(match&&match!==l)for(const c of slots(match))if(c.optional&&!optional.includes(c.item_id))optional.push(c.item_id);
-   for(const id of extras)if(!optional.includes(id))extras.delete(id);
-   extraBox.replaceChildren();
-   for(const id of optional.filter(wearable)){
-      const cb=node("input",""),lab=node("label","Include "+labelOf(id)+" in wear record");
-      cb.type="checkbox";cb.checked=extras.has(id);lab.prepend(cb);
-      cb.onchange=()=>cb.checked?extras.add(id):extras.delete(id);
-      extraBox.append(lab);
-   }
-   for(const [c,s] of choices)s.value=picks.get(c);
-   for(const b of quick.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.combo===match?.look_id));
-   const n=changes.length;
-   const missing=essential(l).filter(c=>!wearable(picks.get(c)));
-   summary.textContent=(match?match.name:"Custom combination")+" · "+(n?n+" substitution"+(n===1?"":"s"):"Original selection")+
-     (missing.length?" · Unavailable pieces will be left unticked.":"");
-   record.textContent="Record outfit worn"+(n?" · "+n+" substitution"+(n===1?"":"s"):"");
-   const duplicates=new Set(picks.values()).size!==picks.size;
-   if(duplicates)summary.textContent+=" Choose a different garment for each position.";
-   record.disabled=variation.disabled=duplicates;
-   fold.replaceChildren(node("summary","View detailed outfit board"));
-   lookBoard(fold,l,picks);
-   visual.update(picks,match,update);
+ reset.className="resetPick";
+ title.append(node("h3","Essential garments"),reset);
+ const heads=node("div","","pickCols pickHead");
+ for(const name of ["Category","Original","Approved alternatives"])heads.append(node("small",name));
+ rows.append(heads);
+ function garmentCard(c,id,isAlt){
+   const b=btn("",()=>selectSlot(c,id)),txt=node("span","","pickText");
+   const role=isAlt?"Approved alternative":"Original";
+   txt.append(node("small",role,"mobileRole"),node("strong",labelOf(id)),node("span",id+(wearable(id)?"":" · "+itemState(garmentBy(id)))));
+   b.className="garmentChoice";b.disabled=!wearable(id);b.dataset.item=id;
+   b.setAttribute("aria-label",role+" · "+labelOf(id)+" · "+id);
+   b.append(thumbnail(id));
+   b.append(txt);cards.push({b,c,id});return b;
  }
- for(const optional of [false,true]){
-   const group=slots(l).filter(c=>!!c.optional===optional);
-   if(!group.length)continue;
-   list.append(node("h3",optional?"Optional accessories":"Essential garments","checkheading"));
-   for(const c of group){
-     const alts=alternatives(c),id=c.item_id;
-     const row=node("div","","checkrow"),text=node("div","","checktext");
-     if(alts.length){
-       const s=node("select","");s.setAttribute("aria-label","Choose for "+labelOf(id));
-       text.append(node("small",garmentBy(id)?.category+" · "+altLabel(alts.length),"altGold"),s);
-       for(const v of [id,...alts]){
-         const opt=node("option",labelOf(v)+" · "+v+(v===id?" · Original":"")+(wearable(v)?"":" · Unavailable"));
-         opt.value=v;opt.disabled=!wearable(v);s.append(opt);
+ for(const c of essential(l)){
+   const row=node("div","","pickCols pickRow"),category=cat(c.item_id),alts=alternatives(c),box=node("div","","pickAlternatives");
+   row.setAttribute("role","group");row.setAttribute("aria-label",label(category)+" "+c.item_id);
+   const group=node("div","","pickStack");
+   for(const id of alts)group.append(garmentCard(c,id,true));
+   const plus=btn(alts.length?"＋":"+ Add alternative",()=>chooser(category,c));
+   plus.className="pickPlus";plus.setAttribute("aria-label","Add alternative for "+labelOf(c.item_id));
+   if(alts.length)box.append(group);
+   box.append(plus);
+   row.append(node("strong",label(category),"pickCategory"),garmentCard(c,c.item_id,false),box);rows.append(row);
+ }
+ toggle.type="checkbox";toggle.setAttribute("role","switch");toggle.checked=!!resume?.expanded;
+ const extraTitle=node("div","","pickLine extraTitle"),control=node("label","Show all categories");
+ control.prepend(toggle);extraTitle.append(node("small","Optional pieces"),control);
+ toggle.onchange=drawExtras;
+ function drawExtras(){
+   extra.replaceChildren();
+   const match=matchingLook(l,picks);
+   const optional=slots(l).filter(c=>c.optional);
+   const linked=match&&match!==l?slots(match).filter(c=>c.optional):[];
+   const suggested=new Set([...optional.flatMap(c=>[c.item_id,...alternatives(c)]),...linked.map(c=>c.item_id)]);
+   const occupied=new Set(essential(l).map(c=>cat(c.item_id)));
+   const categories=new Set([...items.map(i=>i.category).filter(Boolean),...[...extras].map(cat)]);
+   for(const k of [...categories].sort((a,b)=>Number(multi(a))-Number(multi(b))||a.localeCompare(b))){
+     const offered=[...suggested].filter(id=>cat(id)===k&&!extras.has(id)&&wearable(id));
+     const active=[...extras].filter(id=>cat(id)===k);
+     if(!active.length&&!offered.length&&(!toggle.checked||occupied.has(k)&&!multi(k)))continue;
+     const box=node("div","","extraTile");
+     box.append(node("small",k));
+     for(const id of active){
+       const remove=btn("",()=>{extras.delete(id);paint(true)});
+       remove.className="chosenExtra";remove.setAttribute("aria-label","Remove "+labelOf(id));
+       remove.append(node("span",labelOf(id)+" · "+id),node("strong","×"));box.append(remove);
+     }
+     if(multi(k)||!active.length){
+       for(const id of offered){
+         const b=btn("+ "+labelOf(id),()=>{
+           const linkedSlot=optional.find(c=>c.item_id===id||alternatives(c).includes(id));
+           if(linkedSlot)selectSlot(linkedSlot,id);else{extras.add(id);paint(true)}
+         });
+         box.append(b);
        }
-       choices.set(c,s);
-       s.onchange=()=>{picks.set(c,s.value);paint(true)};
-     }else{
-       text.append(node("strong",labelOf(id)),node("small",id));
-       row.append(statusMark(itemState(garmentBy(id))));
+       if(toggle.checked){
+         const name="+ Add "+label(k).toLowerCase(),more=btn(active.length?"＋":name,()=>chooser(k));
+         more.setAttribute("aria-label",name);more.title=name;
+         if(active.length)more.className="addAnother";
+         box.append(more);
+       }
      }
-     row.prepend(text);
-     if(!chosenFor(c)){
-       const find=btn("Find alternative",()=>{fold.open=true;$("alt-"+id)?.scrollIntoView({block:"center"})});
-       find.className="linkbutton";text.append(find);
-     }
-     list.append(row);
+     extra.append(box);
    }
  }
- controls.append(readinessBar(l),quick,list,extraBox,summary);
- if(choices.size)controls.append(reset);
- controls.append(actions);
- info.append(controls);
- paint(!!initial||!!resume);
+ function paint(changed){
+   const match=matchingLook(l,picks),n=essential(l).filter(c=>c.item_id!==picks.get(c)).length;
+   const used=essential(l).map(c=>picks.get(c));
+   for(const {b,c,id} of cards){
+     b.setAttribute("aria-pressed",String(picks.get(c)===id&&wearable(id)));
+     b.disabled=!wearable(id)||picks.get(c)!==id&&used.includes(id);
+   }
+   for(const b of quick.children)b.setAttribute("aria-pressed",String(b.dataset.combo===match?.look_id));
+   drawExtras();
+   const count=used.filter(wearable).length,missing=count<used.length;
+   const change=n?" · "+n+" swap"+(n===1?"":"s"):"";
+   const add=extras.size?" · "+extras.size+" extra"+(extras.size===1?"":"s"):"";
+   summary.replaceChildren(node("strong",match?.name||"Custom combination"),node("span",count+" of "+used.length+" essentials"+change+add));
+   if(missing)summary.append(node("span","Unavailable pieces are excluded from wear records."));
+   review.textContent="Review "+ids().length+" piece"+(ids().length===1?"":"s")+" →";
+   review.disabled=!ids().length;
+   const redraw=()=>{fold.replaceChildren(node("summary","View detailed outfit board"));if(fold.open)lookBoard(fold,l,picks)};
+   fold.ontoggle=redraw;redraw();
+   visual.update(picks,match,changed,extras);
+ }
+ const footer=node("div","","pickLine pickFooter"),tools=node("div","","pickTools");
+ summary.setAttribute("aria-live","polite");footer.append(summary,review);
+ tools.append(btn("Save as new variation",()=>{
+   const chosen=new Map(essential(l).map(c=>[picks.get(c),false]));
+   for(const id of extras)chosen.set(id,true);
+   dressingRoom(null,l,false,chosen);
+ }),btn("Edit existing look",()=>dressingRoom(null,l,true)));
+ zone.append(title,rows,extraTitle,extra,footer,tools);info.append(zone);paint(!!resume);
 }
 function lookVisual(l){
  const wrap=node("div","","lookVisual"),bar=node("div","","visualTabs"),body=node("div",""),note=node("p","","muted");
- let current,selection;
+ let current,selection,extraIds=[],activeMode;
  function show(mode){
+   activeMode=mode;
    for(const b of bar.children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
    body.className="";body.replaceChildren();
    note.textContent=matchingLook(l,selection)?current.look_id+" · "+current.name+" · Studio images show the saved look.":"Custom combination · Save a variation to add dedicated imagery.";
    if(!matchingLook(l,selection)&&mode!=="outfit")note.textContent="Original "+l.name+" · Your custom selection is shown under My Outfit.";
-   if(mode==="outfit")body.append(lookCollage(l,selection,current));
-   else if(mode==="cover")body.append(picture(coverOf(current),current.name,()=>show("outfit")));
+   if(mode==="outfit"){
+     body.append(lookCollage(l,selection,current,extraIds));
+     note.textContent="My Outfit · Current selection";
+   }else if(extraIds.length)note.textContent=current.name+" reference · See My Outfit for the full selection.";
+   if(mode==="outfit")return;
+   else if(mode==="cover")body.append(picture(coverOf(current),current.name,()=>{if(activeMode==="cover")show("outfit")}));
    else virtualView(body,current,mode);
  }
  for(const [key,title] of [["cover","Inspiration"],["outfit","My Outfit"],["ai","AI Try-On"],["actual","Me Wearing It"]]){
     const b=btn(title,()=>show(key));b.dataset.mode=key;bar.append(b);
  }
  wrap.append(bar,body,note);
- wrap.update=(picks,match,changed)=>{
+ wrap.update=(picks,match,changed,extras)=>{
+    extraIds=[...extras];
     selection=picks;current=match||l;
     for(const b of bar.children){
       const mode=b.dataset.mode;
@@ -3307,7 +3508,7 @@ function lookVisual(l){
       const title={cover:"Inspiration",outfit:"My Outfit",ai:"AI Try-On",actual:"Me Wearing It"}[mode];
       b.textContent=!match&&mode!=="outfit"?"Original · "+title:title;
     }
-    show(!changed&&coverOf(current)?"cover":"outfit");
+    show(coverOf(current)&&(!changed||match&&activeMode!=="outfit"&&!extraIds.length)?"cover":"outfit");
  };
  return wrap;
 }
@@ -3326,12 +3527,12 @@ function boardLabel(i, c, chosen) {
   if (c.optional) el.append(node("small", "Optional"));
   return el;
 }
-function lookCollage(l,picks,match) {
+function lookCollage(l,picks,match,extras) {
   const el = node("div", "", "outfitComposition");
-  const cs = components
-    .filter((c) => c.look_id === l.look_id)
-    .sort((a, b) => categoryRank(a.item_id) - categoryRank(b.item_id));
-  if(match&&match!==l)for(const c of slots(match))if(c.optional&&!cs.some(s=>s.item_id===c.item_id))cs.push(c);
+  const cs=components.filter(c=>c.look_id===l.look_id&&(!extras||!c.optional));
+  if(extras)for(const id of extras)cs.push({item_id:id,optional:true});
+  cs.sort((a,b)=>categoryRank(a.item_id)-categoryRank(b.item_id));
+  if(!extras&&match&&match!==l)for(const c of slots(match))if(c.optional&&!cs.some(s=>s.item_id===c.item_id))cs.push(c);
   for (const c of cs) {
     const id = picks?.get(c)||chosenFor(c) || c.item_id,
       i = items.find((x) => x.item_id === id);
@@ -3341,7 +3542,7 @@ function lookCollage(l,picks,match) {
       node(
         "small",
         (i?.name || id) +
-          (c.optional ? " · Optional" : "") +
+          (c.optional ? (extras?" · Extra":" · Optional") : "") +
           (!chosenFor(c) ? " · Unavailable" : ""),
       ),
     );
@@ -3419,7 +3620,7 @@ function availability(l) {
     ? "Temporarily unavailable"
     : "Incomplete";
 }
-async function approveAlt(c, id, remove = false) {
+async function approveAlt(c, id, remove = false, refresh=true) {
   const uid = userId,
     g = generation;
   const key = c.look_id + "|" + c.item_id;
@@ -3442,6 +3643,7 @@ async function approveAlt(c, id, remove = false) {
   if (r.error) throw r.error;
   if (g === generation && uid === userId) {
     prefs = r.data.preferences;
+    if(!refresh)return;
     detail(
       "look",
       looks.find((l) => l.look_id === c.look_id),
@@ -5244,7 +5446,7 @@ function wearForm(l, i, swap=null) {
   }
   draw();
   const fold = node("details", "");
-  fold.open = true;
+  fold.open = !swap;
   fold.append(
     node("summary", "Confirm actual garments / substitutions"),
     picker,
