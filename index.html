@@ -619,6 +619,7 @@ function render(name, returnOnly = false) {
         ? ["owned", "all", "unconfirmed", "excluded"]
         : [
             "All looks",
+            "Worn",
             "Ready to wear",
             "Adaptable",
             "Incomplete",
@@ -826,6 +827,18 @@ function render(name, returnOnly = false) {
       if (!garment)
         list.className =
           "gallery lookCards " + $("lookLayout").value.toLowerCase();
+      const wornOnly = !garment && filter.value === "Worn";
+      if (wornOnly && wearError) {
+        count.textContent = "Wear history unavailable. Reload to try again.";
+        return;
+      }
+      const worn = new Map();
+      if (wornOnly) {
+        for (const look of looks) {
+          const stats = wearStats(false, look.look_id);
+          if (stats.count) worn.set(look.look_id, stats);
+        }
+      }
       const q = search.value.toLowerCase();
       let records = garment
         ? items.filter(
@@ -853,6 +866,7 @@ function render(name, returnOnly = false) {
               [x.name, x.look_id].join(" ").toLowerCase().includes(q) &&
               {
                 "All looks": true,
+                Worn: worn.has(x.look_id),
                 "Ready to wear": availability(x) === "Ready to wear",
                 Adaptable: availability(x) === "Adaptable",
                 Incomplete: availability(x) === "Incomplete",
@@ -917,6 +931,13 @@ function render(name, returnOnly = false) {
             a.item_id.localeCompare(b.item_id),
         );
       }
+      if (wornOnly) {
+        records.sort((a,b)=>worn.get(b.look_id).last.localeCompare(worn.get(a.look_id).last) || a.look_id.localeCompare(b.look_id));
+        if (!records.length) {
+          count.textContent = worn.size ? "No worn looks match these filters." : "No outfits recorded yet. Open a look and record a wear to see it here.";
+          return;
+        }
+      }
       count.textContent =
         records.length +
         (garment
@@ -924,7 +945,7 @@ function render(name, returnOnly = false) {
             (cats.value === "All categories" ? "All categories" : cats.value) +
             " · " +
             fit.value
-          : " looks");
+          : wornOnly ? (records.length === 1 ? " look" : " looks") + " · Most recently worn first" : " looks");
       for (const x of records) {
         const id = garment ? x.item_id : x.look_id,
           kind = garment ? "garment" : "look",
@@ -1031,7 +1052,10 @@ function render(name, returnOnly = false) {
             "small",
             wearError
               ? "Wear history unavailable"
-              : wearStats(garment, id).count + " recorded wears",
+              : wornOnly
+                ? worn.get(id).count + (worn.get(id).count === 1 ? " wear" : " wears") + " · Last worn " +
+                  new Date(worn.get(id).last + "T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})
+                : wearStats(garment, id).count + " recorded wears",
             "muted",
           ),
         );
