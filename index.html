@@ -25,6 +25,24 @@ body[data-theme="champagne"]{--navy:#57443F;--ivory:#F6F0EB;--gold:#E4CBB2;--lin
 .approvedSwap strong{margin:4px 0}
 .approvedSwap span{font-size:14px}
 .approvedSwap button{padding:10px 12px;font-size:14px}
+.wearSuggestions.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;max-width:1140px;margin:auto}
+.wearSuggestions .piece,.wearSuggestions .piecebody{display:flex;flex-direction:column}
+.wearSuggestions .piecebody{flex:1}.wearSuggestions .piecebody button{margin-top:auto;text-align:center}
+.suggestionCover>.photo{aspect-ratio:4/5;width:100%;height:auto;max-height:none;background:white}
+.suggestionCover>.photo img{width:100%;height:100%;object-fit:contain;padding:6px}
+.lookCards .altGold,.altGold{color:#816124!important;font-weight:600;letter-spacing:.07em}
+.comboLinks,.choiceActions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.comboLinks:not(:empty){margin:18px 0 12px}.comboLinks small{width:100%}
+.comboLinks button,.choiceActions button,.quietChoice{padding:11px 13px;font-size:14px;min-height:44px}
+.comboLinks button,.quietChoice,.choiceActions button:not(:first-child){color:#234356;background:white;border:1px solid #bcb7a9}
+.comboLinks button[aria-pressed=true]{background:#eae3d3;border-color:#a48b54}
+.choiceActions{margin:12px 0}.choiceActions button:first-child{width:100%;text-align:center;font-size:16px}
+.choiceSummary{background:#f7f5ef;border-left:3px solid #b69a65;padding:12px;line-height:1.5}
+.outfitPicker .checktext{min-width:0;flex:1}.outfitPicker .checktext select{margin:6px 0 0;background:#faf9f6;color:#183347;text-overflow:ellipsis;font-size:16px}
+.optionalChoices input{width:auto;margin:10px 10px 10px 0;accent-color:#284a58}
+.lookDetail .visualTabs{flex-wrap:wrap}.lookDetail .visualTabs button{padding:11px;font-size:14px}
+.lookDetail .detailgrid>*{min-width:0}
+@media(max-width:680px){.lookCollection .collectionMetrics button{flex-direction:column;gap:2px;padding:6px;text-align:center}.lookCollection .collectionMetrics span{font-size:11px}.lookCollection .filters{grid-template-columns:1fr!important}.choiceActions button{flex:1 1 auto}.choiceActions button:first-child{flex-basis:100%}}
 </style><style>.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}.shoppingEdit .shopgrid>.detailpanel,.shoppingEdit .wishlistGrid>.detailpanel{display:flex;flex-direction:column;min-width:0;margin:0;padding:14px;gap:8px}.shoppingEdit .shopgrid .garmentframe,.shoppingEdit .shopgrid .photo{height:auto;aspect-ratio:4/3;min-height:0;overflow:hidden}.shoppingEdit .shopgrid .photo img{width:100%;height:100%;object-fit:contain}.shoppingEdit .shopgrid .garmentframe>small{display:none}.shoppingEdit .shopgrid h3{font-size:17px;margin:0;min-height:2.4em}.shoppingEdit .shopgrid p{margin:0;font-size:13px}.shoppingEdit .shopActions{display:flex;gap:6px;align-items:center;margin-top:auto}.shoppingEdit .shopActions button{padding:9px 10px;min-height:38px;font-size:13px}.shoppingEdit .shopActions button:first-child{flex:1}.shoppingEdit .shopTabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.shoppingEdit .shopTabs button:not(.active){background:white;color:#183347;border:1px solid #ded9cf}.shoppingEdit [hidden]{display:none!important}.shoppingEdit dialog{border:1px solid #ded9cf;border-radius:12px;padding:24px;width:min(520px,90vw);max-height:85vh;overflow:auto;color:#183347}.shoppingEdit dialog::backdrop{background:#18334788}.shoppingEdit .retailerRow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}.shoppingEdit .retailerRow a{color:#183347}.shoppingEdit .shopActions details{position:relative}.shoppingEdit .shopActions details[open]{z-index:2}.shoppingEdit .shopActions details>div{position:absolute;right:0;min-width:160px;background:white;padding:8px;box-shadow:0 4px 20px #0002;border-radius:8px}.shoppingEdit .shopActions details button{width:100%;margin:3px 0}@media(max-width:850px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:1fr}}
 body[data-theme="champagne"]{--navy:#57443F;--ivory:#F6F0EB;--gold:#E4CBB2;--line:#DED0C6}body[data-theme="champagne"] header,body[data-theme="champagne"] .brandhero{background:#57443F}body[data-theme="champagne"] button:not(.brandtile){background:#705851;border-color:#9B8074}body[data-theme="champagne"] #globalnav button[aria-current]{background:#94766B;color:white}body[data-theme="champagne"] #heroPhoto{background-image:none;background-color:#EDE4DC}body[data-theme="champagne"] .brandtile img{display:none}body[data-theme="champagne"] .brandtile{background:linear-gradient(135deg,#F7EFE8,#D8C3B5);color:#57443F;min-height:150px;justify-content:center}body[data-theme="champagne"] .brandtile strong,body[data-theme="champagne"] .brandtile span{color:#57443F} .profileChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.profileChoices button{display:grid;gap:8px;min-height:100px}.profileChoices button:last-child{background:#57443F}.profileChoices button[aria-pressed=true]{outline:3px solid #C4A46C}.profileChoices strong{font:24px Georgia}.profileChoices small{color:#F6F0EB}#activeProfile{color:var(--ivory);font-size:14px;margin-right:12px}.accountActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}#login{max-width:580px}body[data-theme="champagne"] .hero{background:transparent}
 .collectionGallery .piece{display:flex;flex-direction:column}.collectionGallery .piecebody{display:flex;flex-direction:column;flex:1}.collectionGallery .garmentMeta{margin-top:auto;min-height:1.4em;padding-top:6px}.sharePick{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #ddd}.sharePick input{width:auto}.sharePick img{width:65px;height:80px;object-fit:contain}.shareDialog{max-width:min(720px,90vw);max-height:85vh;overflow:auto}.shareDialog .toolbar{flex-wrap:wrap}</style><style>.dressGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:12px 0}.dressGrid .piece{display:flex;flex-direction:column;padding:8px;gap:6px}.dressGrid .piece button{margin-top:auto}.dressGrid .piece strong{font-size:14px}.dressGrid .piece label{font-size:12px}.dressTools,.shoppingEdit .wishTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dressTools input,.shoppingEdit .wishTools input{flex:1 1 180px;min-width:120px}.dressTools select,.shoppingEdit .wishTools select{width:auto;flex:0 1 auto}.shoppingEdit .wishTools button{white-space:nowrap;width:auto;flex:0 0 auto}.shoppingEdit .wishlistGrid>.detailpanel{min-width:0;gap:6px}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:210px;min-height:0;aspect-ratio:auto}.shoppingEdit .wishlistGrid img{object-fit:contain}.shoppingEdit .wishlistGrid h3{min-height:2.5em;margin:0}.shoppingEdit .wishlistGrid p{margin:4px 0}.shoppingEdit .wishlistGrid .toolbar{margin-top:auto;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}.shoppingEdit .wishlistGrid .toolbar button{width:auto;white-space:nowrap}@media(max-width:1000px){.dressGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.dressGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:150px}}</style></head><body><header><div class="headrow"><div><h1>DR<span style="color:#C4A46C">AI</span>N</h1><p>Life, intelligently curated.</p></div><div class="accountActions"><span id="activeProfile" hidden></span><button id="logout" hidden>Switch collection / sign out ↗</button></div></div><nav id="globalnav" hidden aria-label="Main navigation"></nav></header><main><section id="login" class="tile"><h2>Choose your collection</h2><p>Two personal spaces. One beautifully curated life.</p><div class="profileChoices"><button id="chooseAdrian" type="button"><strong>Adrian</strong><small>The Gentleman’s Edit</small></button><button id="chooseTania" type="button"><strong>Tania</strong><small>The Lady’s Edit</small></button></div><p id="profileHint">Select a collection, then sign in with its own account.</p><form id="form" method="post" autocomplete="on"><label>Email<input id="email" name="username" autocapitalize="none" type="email" autocomplete="username" required></label><label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label><label><input type="checkbox" id="remember"> Remember me on this private device</label><small>Apple Passwords can autofill your saved login using Face ID on compatible devices.</small><button id="signin">Sign in</button></form></section><p id="status" role="status"></p><section id="app" hidden><div class="eyebrow">Personal wardrobe &amp; styling companion · Version 2.3.1</div><h2 id="welcome">Welcome to DrAIn</h2><section class="hero"><div class="brandhero"><div class="herocopy"><small>Your personal style companion</small><h2>Style, with intention.</h2><p>A considered wardrobe. A distinctive personal style.<br>A life intelligently curated.</p></div><div id="heroPhoto"></div></div><div id="stats" hidden></div><h2 class="collectiontitle">Your personal collection</h2><div class="grid modules" id="modules"></div></section><div id="detail" hidden></div></section><footer>DrAIn · V2.3.1 · The Virtual Fitting Room</footer></main>
@@ -65,6 +83,7 @@ function clear() {
   view++;
   userId = null;
   prefs = {};
+  reviewed.clear();
   garmentPhotos = [];
   inspirationPhotos = [];
   release();
@@ -129,6 +148,9 @@ async function load(user) {
     profileName = created.data.display_name;
   }
   components.sort((a,b)=>categoryRank(a.item_id)-categoryRank(b.item_id)||a.item_id.localeCompare(b.item_id));
+  const rules=await reviewedFor(user.id);
+  if(g!==generation)return;
+  reviewed=rules;
   applyProfile();
   garmentPhotos = r[4].data;
   inspirationPhotos = r[5].data;
@@ -143,7 +165,7 @@ async function load(user) {
       "Owned pieces",
     ],
     [items.filter((x) => wearable(x.item_id)).length, "Available to wear"],
-    [looks.length, "Lookbook outfits"],
+    [collectionLooks().length, "Lookbook outfits"],
     [
       items.filter(
         (x) =>
@@ -189,7 +211,7 @@ function wardrobeSummary(d) {
         " owned · " +
         items.filter((i) => wearable(i.item_id)).length +
         " available to wear · " +
-        looks.length +
+        collectionLooks().length +
         " looks",
     ),
     btn(
@@ -266,7 +288,7 @@ function stylist(d) {
       occ = fields.occasion.value.toLowerCase(),
       dress = fields.dress.value.toLowerCase(),
       weather = fields.weather.value.toLowerCase();
-    const ranked = looks
+    const ranked = collectionLooks()
       .filter(
         (l) =>
           ["Ready to wear", "Adaptable"].includes(availability(l)) &&
@@ -341,6 +363,7 @@ function stylist(d) {
       return;
     }
     const grid = node("div", "", "gallery");
+    grid.classList.add("wearSuggestions");
     for (const { l, score } of picks) {
       const card = node("article", "", "piece"),
         body = node("div", "", "piecebody");
@@ -356,7 +379,8 @@ function stylist(d) {
         ),
         btn("View outfit", () => detail("look", l)),
       );
-      card.append(lookCollage(l), body);
+      if(availability(l)==="Adaptable")body.insertBefore(node("small","Lookbook image · See My Outfit for substitutions","altGold"),body.lastChild);
+      card.append(suggestionCover(l), body);
       grid.append(card);
     }
     out.append(grid);
@@ -374,7 +398,7 @@ function home() {
         "Owned pieces",
       ],
       [items.filter((x) => wearable(x.item_id)).length, "Available to wear"],
-      [looks.length, "Lookbook outfits"],
+      [collectionLooks().length, "Lookbook outfits"],
       [
         items.filter(
           (x) =>
@@ -475,7 +499,7 @@ function garmentPicture(x, mode) {
   );
   return el;
 }
-function picture(p, label) {
+function picture(p, label, fallback=null) {
   const el = node("div", "", "photo");
   el.append(
     node("span", "◇"),
@@ -492,12 +516,14 @@ function picture(p, label) {
         .then(({ data, error }) => {
           if (g !== generation || v !== view || !el.isConnected) return;
           if (error || !data || !/^image\/(jpeg|png|webp)$/.test(data.type)) {
+            if(fallback){fallback();return}
             el.replaceChildren(node("small", "Photograph unavailable"));
             return;
           }
           const u = URL.createObjectURL(data);
           urls.add(u);
           const img = node("img", "");
+          if(fallback)img.onerror=()=>{if(el.isConnected)fallback()};
           img.alt = label;
           img.src = u;
           if (p.photo_type === "reference") {
@@ -577,7 +603,7 @@ function picture(p, label) {
           el.replaceChildren(img);
         })
         .catch(() => {
-          el.textContent = "Photograph unavailable";
+          if(fallback&&el.isConnected)fallback();else el.textContent = "Photograph unavailable";
         });
   }
   return el;
@@ -637,7 +663,7 @@ function render(name, returnOnly = false) {
       garment
         ? ["owned", "all", "unconfirmed", "excluded"]
         : [
-            "All looks",
+            "All looks","Wearable now","Inspiration collection","Named combinations","All originals",
             "Worn",
             "Ready to wear",
             "Adaptable",
@@ -686,6 +712,8 @@ function render(name, returnOnly = false) {
       refresh();
     };
     sort.onchange = () => refresh();
+    const altFilter=select(["Any alternatives","With approved alternatives","Without approved alternatives"],"Approved alternatives");
+    altFilter.onchange=()=>refresh();
     f.append(search, filter);
     if (garment) f.append(cats, fit, mode, sort);
     else {
@@ -699,7 +727,7 @@ function render(name, returnOnly = false) {
         "Garment",
       );
       gs.id = "lookGarment";
-      f.append(gs);
+      f.append(gs,altFilter);
       gs.onchange = () => refresh();
     }
     if (garment) {
@@ -808,7 +836,7 @@ function render(name, returnOnly = false) {
       d.querySelector(".toolbar").remove();
       d.prepend(node("div", "THE LOOKBOOK", "eyebrow"));
       d.append(btn("+ Create a look", () => dressingRoom()));
-      lookMetrics(d, filter, () => refresh());
+      lookMetrics(d,filter,()=>{search.value="";altFilter.selectedIndex=0;$("lookGarment").selectedIndex=0;refresh()});
       const layout = select(
         ["Compact", "Gallery", "Inventory"],
         "Lookbook viewing mode",
@@ -858,7 +886,10 @@ function render(name, returnOnly = false) {
           if (stats.count) worn.set(look.look_id, stats);
         }
       }
-      const q = search.value.toLowerCase();
+      const q = search.value.trim().toLowerCase();
+      const visible=garment?[]:filter.value==="Inspiration collection"?looks.filter(inspirationOnly)
+        :filter.value==="Named combinations"?looks.filter(foldedInto)
+        :["Worn","All originals"].includes(filter.value)||q&&filter.value==="All looks"?looks:collectionLooks();
       let records = garment
         ? items.filter(
             (x) =>
@@ -880,11 +911,12 @@ function render(name, returnOnly = false) {
                 .toLowerCase()
                 .includes(q),
           )
-        : looks.filter(
+        : visible.filter(
             (x) =>
+              (!altFilter.selectedIndex || (altFilter.selectedIndex===1 ? altCount(x)>0 : !altCount(x))) &&
               [x.name, x.look_id].join(" ").toLowerCase().includes(q) &&
               {
-                "All looks": true,
+                "All looks": true, "Wearable now":canWear(x),"Inspiration collection":true,"All originals":true,"Named combinations":true,
                 Worn: worn.has(x.look_id),
                 "Ready to wear": availability(x) === "Ready to wear",
                 Adaptable: availability(x) === "Adaptable",
@@ -950,6 +982,7 @@ function render(name, returnOnly = false) {
             a.item_id.localeCompare(b.item_id),
         );
       }
+      if(!garment&&!wornOnly)records.sort((a,b)=>Number(canWear(b))-Number(canWear(a))||a.look_id.localeCompare(b.look_id));
       if (wornOnly) {
         records.sort((a,b)=>worn.get(b.look_id).last.localeCompare(worn.get(a.look_id).last) || a.look_id.localeCompare(b.look_id));
         if (!records.length) {
@@ -1015,13 +1048,16 @@ function render(name, returnOnly = false) {
           body.replaceChildren(
             node(
               "small",
-              id + " · " + (x.parent_look_id ? "Variation" : "Signature"),
+              id+" · "+(foldedInto(x)?"Combination":inspirationOnly(x)?"Inspiration":x.parent_look_id?"Variation":"Signature"),
             ),
             node("h3", x.name),
             statusMark(availability(x)),
             bar,
             node("small", r.covered + "/" + r.total + " essential pieces"),
           );
+          const n=altCount(x);
+          if(n)body.append(node("small",altLabel(n),"altGold"));
+          if(foldedInto(x))body.append(node("small","In "+foldedInto(x).name,"muted"));
           if ($("lookLayout").value === "Inventory")
             body.append(
               node(
@@ -1074,12 +1110,12 @@ function render(name, returnOnly = false) {
               : wornOnly
                 ? worn.get(id).count + (worn.get(id).count === 1 ? " wear" : " wears") + " · Last worn " +
                   new Date(worn.get(id).last + "T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})
-                : wearStats(garment, id).count + " recorded wears",
+                : wearStats(garment,id).count+(wearStats(garment,id).count===1?" recorded wear":" recorded wears"),
             "muted",
           ),
         );
         card.append(
-          garment ? garmentPicture(x, mode.value) : lookThumbnail(x, p),
+          garment ? garmentPicture(x, mode.value) : lookThumbnail(x, coverOf(x)),
           body,
         );
         list.append(card);
@@ -1099,7 +1135,7 @@ function dressingRoom(seed = null, source = null, editing = false, suggestion=nu
   const valid = () => uid === userId && g === generation && d.contains(save);
   const selected = new Map();
   if (seed) selected.set(seed.item_id, false);
-  if(suggestion)for(const id of suggestion)selected.set(id,false);else if (source)
+  if(suggestion instanceof Map)for(const [id,opt] of suggestion)selected.set(id,opt);else if(suggestion)for(const id of suggestion)selected.set(id,false);else if (source)
     for (const c of components.filter((c) => c.look_id === source.look_id))
       selected.set(c.item_id, !!c.optional);
   d.append(
@@ -1142,7 +1178,7 @@ function dressingRoom(seed = null, source = null, editing = false, suggestion=nu
       ? source.name
       : source.name + " variation"
     : "";
-  desc.value = source?.description || "";
+  desc.value = suggestion instanceof Map?[...selected.keys()].map(labelOf).join(", "):source?.description || "";
   season.value = source?.seasons?.join(", ") || "";
   occasion.value = source?.occasions?.join(", ") || "";
   if (source) {
@@ -1395,14 +1431,15 @@ function relatedLooks(info,x) {
   for(const l of family){
     const card=btn("",()=>detail("look",l));
     card.className="familyCard";
-    const role=l.look_id===root?"Signature":"Variation";
+    const role=foldedInto(l)?"Combination":l.look_id===root?"Signature":"Variation";
     card.setAttribute("aria-label","Open "+l.look_id+" "+l.name+" · "+role);
     card.append(lookThumbnail(l,photos("look",l.look_id)[0]),node("small",l.look_id+" · "+role),node("strong",l.name));
     grid.append(card);
   }
   info.append(section);
 }
-function detail(kind, x) {
+function detail(kind, x, preset=null, original=false,resume=null) {
+  if(kind==="look"&&!original&&foldedInto(x))return detail("look",foldedInto(x),x);
   const garment = kind === "garment",
     id = garment ? x.item_id : x.look_id,
     d = page(x.name);
@@ -1419,7 +1456,8 @@ function detail(kind, x) {
     g = node("div", "", "detailgrid"),
     info = node("div", "");
   const ps = photos(kind, id);
-  g.append(garment ? garmentPicture(x, "Both") : lookVisual(x), info);
+  const visual=garment?null:lookVisual(x),board=node("details","");
+  g.append(garment ? garmentPicture(x, "Both") : visual, info);
   info.append(
     node("small", id),
     node(
@@ -1430,12 +1468,9 @@ function detail(kind, x) {
     node("p", x.description || x.notes || ""),
   );
   if (!garment) {
-    outfitChecklist(info, x);
-    info.append(
-      btn("Duplicate / create variation", () => dressingRoom(null, x)),
-      btn("Edit existing look", () => dressingRoom(null, x, true)),
-      btn("Record outfit worn", () => recordWear(x)),
-    );
+    if(preset)info.append(btn("View original "+preset.name+" and history",()=>detail("look",preset,null,true)));
+    if(original&&foldedInto(x))info.append(btn("Configure in "+foldedInto(x).name,()=>detail("look",x)));
+    buildChoices(info,x,visual,board,preset,resume);
   } else info.append(btn("Build an outfit", () => dressingRoom(x)));
   if (garment) {
     for (const [label, value] of [
@@ -1477,10 +1512,7 @@ function detail(kind, x) {
   if (garment && owned(id) && x.wearability!=="archived") info.append(btn("Record garment worn", () => wearForm(null, x)));
   panel.append(g);
   if (!garment) {
-    const fold = node("details", "");
-    fold.append(node("summary", "View detailed outfit board"));
-    lookBoard(fold, x);
-    panel.append(fold);
+    panel.append(board);
   }
   panel.append(node("h3", "Photographs"));
   if (ps.length) {
@@ -2587,7 +2619,7 @@ async function exportCatalogue(withPhotos) {
       items: items.map(({ user_id, ...x }) => x),
       looks: looks.map(({ user_id, ...x }) => x),
       components: components.map(({ user_id, ...x }) => x),
-      alternatives: prefs.alternatives || {},
+      alternatives: Object.fromEntries(components.filter(c=>alternatives(c).length).map(c=>[c.look_id+"|"+c.item_id,alternatives(c)])),
       photos: [],
       photo_errors: [],
     };
@@ -3098,63 +3130,186 @@ function readinessBar(l) {
   );
   return el;
 }
-function outfitChecklist(info, l) {
-  info.append(readinessBar(l));
-  for (const optional of [false, true]) {
-    const cs = components
-      .filter((c) => c.look_id === l.look_id && !!c.optional === optional)
-      .sort((a, b) => categoryRank(a.item_id) - categoryRank(b.item_id));
-    if (!cs.length) continue;
-    info.append(
-      node(
-        "h3",
-        optional ? "Optional accessories" : "Essential garments",
-        "checkheading",
-      ),
-    );
-    for (const c of cs) {
-      const chosen = chosenFor(c),
-        i = items.find((i) => i.item_id === (chosen || c.item_id)),
-        original = items.find((i) => i.item_id === c.item_id),
-        alt = chosen && chosen !== c.item_id;
-      const row = node("div", "", "checkrow"),
-        text = node("div", "", "checktext");
-      text.append(
-        node("strong", i?.name || c.item_id),
-        node("small", i?.item_id || c.item_id),
-      );
-      if (alt)
-        text.append(
-          node("p", "Replaces " + c.item_id + " · " + original?.name, "muted"),
-        );
-      row.append(text, statusMark(alt ? "alternative" : itemState(i)));
-      if (!chosen) {
-        const b = btn("Find alternative", () =>
-          $("alt-" + c.item_id)?.scrollIntoView({
-            behavior: "smooth",
-            block: "center",
-          }),
-        );
-        b.className = "linkbutton";
-        text.append(b);
-      }
-      info.append(row);
-      for(const id of alternatives(c)){
-        if(id===chosen)continue;
-        const option=items.find(item=>item.item_id===id);
-        if(!option)continue;
-        const line=node("div","","approvedSwap"),caption=node("div","");
-        caption.append(node("small","Approved alternative"),node("strong",option.name),node("span",id+" · "+(wearable(id)?fitLabel(option):itemState(option))));
-        line.append(caption);
-        if(wearable(id)){
-          const use=btn("Use for wear record",()=>wearForm(l,null,{component:c,id}));
-          use.setAttribute("aria-label","Use "+option.name+" for wear record");
-          line.append(use);
-        }
-        info.append(line);
-      }
+// Presentation rules only. No database mutation at startup. Fingerprints bind
+// the reviewed outfits to their owner, original names and essential pieces.
+const reviewKeys={"002": "7782d74a9cbe8cd8307387996d6b4c466e7d5625b7099cb4d99fbf542ccdd542", "006": "60d2cf8758fd247888bda98cea5f3e01c133c907adcef03c000ee7079ae91527", "011": "0308cde94fdbe9c5633e7df130687f54e182732cd845731e025a15f04eb7743d", "015": "3f1d019e68f24de0f71f0ceb57e0782dfa9c600e5d982772cb1881a883c64454", "018": "15b92d5ce84d9883872db794aa4f1744cd1773a39e8ef4f2611b8be5ccf47b21", "020": "08c7316314320d49560f111cff7598f53a17574626368ee2073f512b1a5db134", "021": "ac51f9f27b1e98da68fa549057808c7c18115746195af7da0905ca4a73a186b9", "023": "cd45617755f86b5d992850d656bf03bd77c61c70a1b291d9cffd6ab829351f46", "025": "dca599c653b3d66490b29e4b5998eb2d58f82cb79ad77629321b056aa6ea9d81", "029": "b91e3cabd77813008c9d1baf7ca06da2c48165e9319e2f1e8234b7214b099445", "032": "d4fbb5a38433b0bda6b18a64632e3a425505ea5c1abea977874df1a2c88d9cf9", "033": "5ab2de92cb1771cd1ed93aec954f19e050312ca26457e0e9941384c4809b0b32", "034": "13ca75543327c1f61202a7f646711116ecf81692a6ba1b1d6eea1558239b0c2b", "036": "306f76173b963a2f776e1614f7f8a8a06615be28a1a8e747245bad0ab6b21c4b", "039": "982e809fa914b68ccedbb4f3223873b267fae73d01036de33c851f40f005b0c7", "045": "b5659b40cf47e75caee7407531492088737c912eec24339e1c9a22e53c1d2733", "050": "7ca76cf23f6c77d566f518c981a39158f94e5d5628e3f99f863cafe77d1c8b35", "051": "ec1dffa579a02ad994e03775f3b36f9a191c185b4f44d7804cdb2d6a208d144d"};
+let reviewed=new Set();
+const slots=l=>components.filter(c=>c.look_id===l.look_id);
+const essential=l=>slots(l).filter(c=>!c.optional);
+const signatureOf=ids=>ids.slice().sort().join(",");
+const garmentBy=id=>items.find(i=>i.item_id===id);
+const labelOf=id=>garmentBy(id)?.name||id;
+const lookBy=id=>looks.find(l=>l.look_id===id);
+async function reviewedFor(uid){
+  if(!crypto.subtle)return new Set();
+  const keys=await Promise.all(looks.filter(l=>reviewKeys[l.look_id]).map(async l=>{
+    const raw=[uid,l.look_id,l.name,signatureOf(essential(l).map(c=>c.item_id))].join("|");
+    const bytes=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)));
+    if(Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")===reviewKeys[l.look_id])return l.look_id;
+  }));
+  return new Set(keys.filter(Boolean));
+}
+const pairs={"011":"033","039":"033","021":"020","032":"029","034":"025","036":"023","018":"002"};
+function inspirationOnly(l){
+ return reviewed.has(l.look_id)&&["006","015","045","050","051"].includes(l.look_id)&&!canWear(l);
+}
+function canWear(l){return ["Ready to wear","Adaptable"].includes(availability(l))}
+function approvedDefaults(c){
+ if(c.optional||!reviewed.has(c.look_id))return [];
+ const cat=garmentBy(c.item_id)?.category;
+ if(!cat)return [];
+ return Object.keys(pairs).filter(id=>pairs[id]===c.look_id&&reviewed.has(id))
+  .map(id=>essential(lookBy(id)).find(s=>garmentBy(s.item_id)?.category===cat)?.item_id)
+  .filter(id=>id&&id!==c.item_id);
+}
+function foldedInto(l){
+ const base=pairs[l.look_id];
+ if(!base||!reviewed.has(base)||!reviewed.has(l.look_id))return null;
+ const parent=lookBy(base);
+ return essential(l).every(s=>essential(parent).some(c=>c.item_id===s.item_id||alternatives(c).includes(s.item_id)))?parent:null;
+}
+function collectionLooks(){return looks.filter(l=>!foldedInto(l)&&!inspirationOnly(l))}
+function combinations(l){return looks.filter(a=>pairs[a.look_id]===l.look_id&&foldedInto(a)===l)}
+function altCount(l){return new Set(slots(l).flatMap(alternatives)).size}
+function altLabel(n){return n+" approved alternative"+(n===1?"":"s")}
+function coverOf(l){
+ const all=photos("look",l.look_id);
+ return all.find(p=>p.notes?.startsWith(studioPrefix))||all[0];
+}
+function suggestionCover(l){
+ const wrap=node("div","","suggestionCover"),p=coverOf(l);
+ const fallback=()=>wrap.replaceChildren(lookCollage(l));
+ if(!p||!(p.display_path||p.original_path)?.startsWith(userId+"/"))fallback();
+ else wrap.append(picture(p,l.name,fallback));
+ return wrap;
+}
+function chooseSet(l,match){
+ const chosen=new Map();
+ for(const c of slots(l)){
+   const sub=match&&essential(match).find(s=>alternatives(c).includes(s.item_id));
+   chosen.set(c,sub?.item_id||chosenFor(c)||c.item_id);
+ }
+ return chosen;
+}
+function matchingLook(l,picks){
+ const key=signatureOf(essential(l).map(c=>picks.get(c)));
+ return [l,...combinations(l)].find(v=>signatureOf(essential(v).map(c=>c.item_id))===key);
+}
+function buildChoices(info,l,visual,fold,initial,resume){
+ const presets=combinations(l),controls=node("div","","outfitPicker"),list=node("div",""),
+ summary=node("p","","choiceSummary"),actions=node("div","","choiceActions");
+ summary.setAttribute("aria-live","polite");
+ let picks=resume?.picks||chooseSet(l,initial),extras=new Set(resume?.extras||[]);
+ const choices=new Map();
+ const quick=node("div","","comboLinks");
+ if(presets.length){
+   quick.append(node("small","Named combinations"));
+   for(const a of presets){
+     const b=btn(a.look_id+" · "+a.name,()=>{picks=chooseSet(l,a);extras.clear();paint(true)});
+     b.dataset.combo=a.look_id;
+     quick.append(b);
+   }
+ }
+ const reset=btn(essential(l).some(c=>!wearable(c.item_id)&&chosenFor(c))?"Reset to available defaults":"Reset to original",()=>{picks=chooseSet(l);extras.clear();paint(true)});
+ reset.className="quietChoice";
+ const selected=()=>Array.from(new Set([...essential(l).map(c=>picks.get(c)).filter(wearable),...extras]));
+ const record=btn("",()=>wearForm(l,null,{ids:selected(),picks:new Map(picks),extras:[...extras],initial}));
+ const variation=btn("Save as new variation",()=>{
+   const chosen=[...picks].map(([c,id])=>[id,!!c.optional]);
+   const match=matchingLook(l,picks);
+   if(match&&match!==l)for(const c of slots(match))if(c.optional&&!chosen.some(([id])=>id===c.item_id))chosen.push([c.item_id,true]);
+   for(const id of extras)if(!chosen.some(([v])=>v===id))chosen.push([id,true]);
+   dressingRoom(null,l,false,new Map(chosen));
+ });
+ actions.append(record,variation,btn("Edit existing look",()=>dressingRoom(null,l,true)));
+ const extraBox=node("div","","optionalChoices");
+ function paint(update){
+   const match=matchingLook(l,picks),changes=[...picks].filter(([c,id])=>id!==c.item_id);
+   const optional=[...picks].filter(([c])=>c.optional).map(([,id])=>id);
+   if(match&&match!==l)for(const c of slots(match))if(c.optional&&!optional.includes(c.item_id))optional.push(c.item_id);
+   for(const id of extras)if(!optional.includes(id))extras.delete(id);
+   extraBox.replaceChildren();
+   for(const id of optional.filter(wearable)){
+      const cb=node("input",""),lab=node("label","Include "+labelOf(id)+" in wear record");
+      cb.type="checkbox";cb.checked=extras.has(id);lab.prepend(cb);
+      cb.onchange=()=>cb.checked?extras.add(id):extras.delete(id);
+      extraBox.append(lab);
+   }
+   for(const [c,s] of choices)s.value=picks.get(c);
+   for(const b of quick.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.combo===match?.look_id));
+   const n=changes.length;
+   const missing=essential(l).filter(c=>!wearable(picks.get(c)));
+   summary.textContent=(match?match.name:"Custom combination")+" · "+(n?n+" substitution"+(n===1?"":"s"):"Original selection")+
+     (missing.length?" · Unavailable pieces will be left unticked.":"");
+   record.textContent="Record outfit worn"+(n?" · "+n+" substitution"+(n===1?"":"s"):"");
+   const duplicates=new Set(picks.values()).size!==picks.size;
+   if(duplicates)summary.textContent+=" Choose a different garment for each position.";
+   record.disabled=variation.disabled=duplicates;
+   fold.replaceChildren(node("summary","View detailed outfit board"));
+   lookBoard(fold,l,picks);
+   visual.update(picks,match,update);
+ }
+ for(const optional of [false,true]){
+   const group=slots(l).filter(c=>!!c.optional===optional);
+   if(!group.length)continue;
+   list.append(node("h3",optional?"Optional accessories":"Essential garments","checkheading"));
+   for(const c of group){
+     const alts=alternatives(c),id=c.item_id;
+     const row=node("div","","checkrow"),text=node("div","","checktext");
+     if(alts.length){
+       const s=node("select","");s.setAttribute("aria-label","Choose for "+labelOf(id));
+       text.append(node("small",garmentBy(id)?.category+" · "+altLabel(alts.length),"altGold"),s);
+       for(const v of [id,...alts]){
+         const opt=node("option",labelOf(v)+" · "+v+(v===id?" · Original":"")+(wearable(v)?"":" · Unavailable"));
+         opt.value=v;opt.disabled=!wearable(v);s.append(opt);
+       }
+       choices.set(c,s);
+       s.onchange=()=>{picks.set(c,s.value);paint(true)};
+     }else{
+       text.append(node("strong",labelOf(id)),node("small",id));
+       row.append(statusMark(itemState(garmentBy(id))));
+     }
+     row.prepend(text);
+     if(!chosenFor(c)){
+       const find=btn("Find alternative",()=>{fold.open=true;$("alt-"+id)?.scrollIntoView({block:"center"})});
+       find.className="linkbutton";text.append(find);
+     }
+     list.append(row);
+   }
+ }
+ controls.append(readinessBar(l),quick,list,extraBox,summary);
+ if(choices.size)controls.append(reset);
+ controls.append(actions);
+ info.append(controls);
+ paint(!!initial||!!resume);
+}
+function lookVisual(l){
+ const wrap=node("div","","lookVisual"),bar=node("div","","visualTabs"),body=node("div",""),note=node("p","","muted");
+ let current,selection;
+ function show(mode){
+   for(const b of bar.children)b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+   body.className="";body.replaceChildren();
+   note.textContent=matchingLook(l,selection)?current.look_id+" · "+current.name+" · Studio images show the saved look.":"Custom combination · Save a variation to add dedicated imagery.";
+   if(!matchingLook(l,selection)&&mode!=="outfit")note.textContent="Original "+l.name+" · Your custom selection is shown under My Outfit.";
+   if(mode==="outfit")body.append(lookCollage(l,selection,current));
+   else if(mode==="cover")body.append(picture(coverOf(current),current.name,()=>show("outfit")));
+   else virtualView(body,current,mode);
+ }
+ for(const [key,title] of [["cover","Inspiration"],["outfit","My Outfit"],["ai","AI Try-On"],["actual","Me Wearing It"]]){
+    const b=btn(title,()=>show(key));b.dataset.mode=key;bar.append(b);
+ }
+ wrap.append(bar,body,note);
+ wrap.update=(picks,match,changed)=>{
+    selection=picks;current=match||l;
+    for(const b of bar.children){
+      const mode=b.dataset.mode;
+      b.disabled=mode==="cover"&&!coverOf(current);
+      const title={cover:"Inspiration",outfit:"My Outfit",ai:"AI Try-On",actual:"Me Wearing It"}[mode];
+      b.textContent=!match&&mode!=="outfit"?"Original · "+title:title;
     }
-  }
+    show(!changed&&coverOf(current)?"cover":"outfit");
+ };
+ return wrap;
 }
 function boardLabel(i, c, chosen) {
   const el = node("div", "", "piecebody");
@@ -3171,13 +3326,14 @@ function boardLabel(i, c, chosen) {
   if (c.optional) el.append(node("small", "Optional"));
   return el;
 }
-function lookCollage(l) {
+function lookCollage(l,picks,match) {
   const el = node("div", "", "outfitComposition");
   const cs = components
     .filter((c) => c.look_id === l.look_id)
     .sort((a, b) => categoryRank(a.item_id) - categoryRank(b.item_id));
+  if(match&&match!==l)for(const c of slots(match))if(c.optional&&!cs.some(s=>s.item_id===c.item_id))cs.push(c);
   for (const c of cs) {
-    const id = chosenFor(c) || c.item_id,
+    const id = picks?.get(c)||chosenFor(c) || c.item_id,
       i = items.find((x) => x.item_id === id);
     const cell = node("div", "", "compositionCell");
     cell.append(
@@ -3194,55 +3350,13 @@ function lookCollage(l) {
   if (!cs.length) el.append(node("p", "No garments linked yet"));
   return el;
 }
-function lookVisual(l) {
-  const wrap = node("div", "", "lookVisual"),
-    p = photos("look", l.look_id)[0],
-    bar = node("div", "", "visualTabs"),
-    body = node("div", "");
-  function show(inspiration) {
-    body.className = "";
-    body.replaceChildren(inspiration ? picture(p, l.name) : lookCollage(l));
-    a.setAttribute("aria-pressed", String(inspiration));
-    b.setAttribute("aria-pressed", String(!inspiration));
-  }
-  const a = btn("Inspiration", () => show(true)),
-    b = btn("My Outfit", () => show(false));
-  a.disabled = !p;
-  bar.append(
-    a,
-    b,
-    btn("AI Try-On", () => virtualView(body, l, "ai")),
-    btn("Me Wearing It", () => virtualView(body, l, "actual")),
-  );
-  wrap.append(
-    bar,
-    body,
-    node(
-      "small",
-      p
-        ? "Original inspiration preserved · My Outfit reflects approved available pieces."
-        : "Wardrobe composition · No original inspiration recorded.",
-      "muted",
-    ),
-  );
-  show(!!p);
-  return wrap;
-}
-function lookMetrics(d, filter, refresh) {
-  const m = node("div", "", "collectionMetrics");
-  for (const [label, n, target] of [
-    ["All looks", looks.length, "All looks"],
-    [
-      "Original inspiration",
-      looks.filter((l) => photos("look", l.look_id).length).length,
-      "With inspiration",
-    ],
-    [
-      "Awaiting inspiration",
-      looks.filter((l) => !photos("look", l.look_id).length).length,
-      "Without inspiration",
-    ],
-  ]) {
+function lookMetrics(d,filter,refresh){
+  const m=node("div","","collectionMetrics"),main=collectionLooks();
+  for(const [label,n,target] of [
+    ["Lookbook",main.length,"All looks"],
+    ["Wearable now",main.filter(canWear).length,"Wearable now"],
+    ["Inspiration",looks.filter(inspirationOnly).length,"Inspiration collection"]
+  ]){
     const b = btn("", () => {
       filter.value = target;
       refresh();
@@ -3276,7 +3390,9 @@ function owned(id) {
   return items.some((i) => i.item_id === id && i.ownership_status === "owned");
 }
 function alternatives(c) {
-  return (prefs.alternatives?.[c.look_id + "|" + c.item_id] || []).filter(
+  const key=c.look_id+"|"+c.item_id;
+  const defaults=approvedDefaults(c).filter(id=>!prefs.hiddenDefaults?.[key]?.includes(id));
+  return [...new Set([...(prefs.alternatives?.[key]||[]),...defaults])].filter(
     (id) =>
       items.some(
         (i) =>
@@ -3308,6 +3424,11 @@ async function approveAlt(c, id, remove = false) {
     g = generation;
   const key = c.look_id + "|" + c.item_id;
   const next = { ...prefs, alternatives: { ...prefs.alternatives } };
+  if(approvedDefaults(c).includes(id)){
+    const hidden=new Set(prefs.hiddenDefaults?.[key]||[]);
+    if(remove)hidden.add(id);else hidden.delete(id);
+    next.hiddenDefaults={...prefs.hiddenDefaults,[key]:[...hidden]};
+  }
   next.alternatives[key] = remove
     ? alternatives(c).filter((x) => x !== id)
     : [...new Set([...alternatives(c), id])];
@@ -3327,7 +3448,7 @@ async function approveAlt(c, id, remove = false) {
     );
   }
 }
-function lookBoard(panel, l) {
+function lookBoard(panel, l,picks) {
   panel.append(
     node("h3", "Your outfit board"),
     node(
@@ -3340,7 +3461,7 @@ function lookBoard(panel, l) {
   const grid = node("div", "", "gallery");
   for (const c of components.filter((c) => c.look_id === l.look_id)) {
     const original = items.find((i) => i.item_id === c.item_id);
-    const chosen = chosenFor(c);
+    const chosen = picks?.get(c) && wearable(picks.get(c))?picks.get(c):chosenFor(c);
     const i = items.find((i) => i.item_id === chosen) || original;
     const card = node("div", "", "piece");
     card.append(
@@ -5069,13 +5190,13 @@ function wearSummary(garment, id) {
     ),
   );
   for (const r of s.rows.slice(0, 5))
-    p.append(
+    p.append(node("br",""),
       node(
         "small",
         r.wear_date +
           " · " +
           (looks.find((l) => l.look_id === r.look_id)?.name ||
-            "Individual garment"),
+            "Individual garment")+(!garment&&Array.isArray(r.actual_items)?" · "+r.actual_items.map(v=>labelOf(typeof v==="string"?v:v.item_id)).join(", "):""),
       ),
     );
   return p;
@@ -5095,16 +5216,12 @@ function wearForm(l, i, swap=null) {
   occasion.placeholder = "Occasion (optional)";
   const venue = node("input", "");
   venue.placeholder = "Venue (optional)";
-  const selected = new Set(
-    i
-      ? [i.item_id]
-      : components
-          .filter((c) => c.look_id === l.look_id && (!c.optional || c===swap?.component))
-          .map(c=>c===swap?.component?swap.id:chosenFor(c))
-          .filter(Boolean),
-  );
-  const panel = node("div", "", "detailpanel");
-  if(swap)panel.append(node("p","Preselected "+swap.id+" · "+items.find(v=>v.item_id===swap.id).name+" for this wear only. Review the garments before saving.","muted"));
+  const selected=new Set(i?[i.item_id]:swap?.ids||essential(l).map(chosenFor).filter(Boolean));
+  const panel=node("div","","detailpanel");
+  const selectionLabel=node("p","","choiceSummary");
+  panel.append(selectionLabel);
+  const describe=()=>selectionLabel.textContent="Selected · "+[...selected].map(labelOf).join(" · ");
+  describe();
   const picker = node("div", "");
   function draw() {
     picker.replaceChildren();
@@ -5117,7 +5234,7 @@ function wearForm(l, i, swap=null) {
       c.style.width = "auto";
       c.checked = selected.has(item.item_id);
       c.onchange = () =>
-        c.checked ? selected.add(item.item_id) : selected.delete(item.item_id);
+        {c.checked ? selected.add(item.item_id) : selected.delete(item.item_id);describe()};
       label.append(
         c,
         document.createTextNode(" " + item.item_id + " · " + item.name),
@@ -5181,7 +5298,7 @@ function wearForm(l, i, swap=null) {
   panel.append(
     save,
     msg,
-    btn("Cancel", () => detail(l ? "look" : "garment", l || i)),
+    btn("Cancel", () => detail(l ? "look" : "garment", l || i,swap?.initial,!!l&&!!foldedInto(l),swap)),
   );
   d.append(panel);
 }
@@ -5533,7 +5650,7 @@ function possibilities(seed){
  if(!wearable(seed.item_id)){d.append(node('p','This piece is currently unavailable.'));return}
  const seen=new Set(),signature=ids=>[...ids].sort().join('|'),ideas=[];
  for(const l of looks)seen.add(signature(components.filter(c=>c.look_id===l.look_id&&!c.optional).map(c=>c.item_id)));
- for(const l of looks){
+ for(const l of collectionLooks()){
  const cs=components.filter(c=>c.look_id===l.look_id&&!c.optional);
  if(cs.length<2)continue;
  const slot=cs.find(c=>items.find(i=>i.item_id===c.item_id)?.category===seed.category);
