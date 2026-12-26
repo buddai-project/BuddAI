@@ -6,7 +6,26 @@
 .lookCollection .lookCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}.lookCollection .lookCards.gallery:not(.compact):not(.inventory){grid-template-columns:repeat(4,minmax(0,1fr))}.lookCollection .lookCards .piece{min-width:0;overflow:hidden;display:flex;flex-direction:column;height:100%}.lookCollection .lookThumb{aspect-ratio:3/4;width:100%;overflow:hidden;background:white;display:flex;align-items:stretch}.lookCollection .lookThumb>.photo{width:100%;height:100%;aspect-ratio:auto}.lookCollection .lookThumb .photo img{width:100%;height:100%;object-fit:contain;padding:3px;box-sizing:border-box}.lookMini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:3px;padding:5px;width:100%;min-height:0}.lookMini .photo{min-height:0;min-width:0;width:100%;height:100%;aspect-ratio:auto;overflow:hidden}.lookCollection .lookCards .piecebody{display:flex;flex-direction:column;gap:5px;padding:10px;flex:1}.lookCollection .lookCards h3{margin:0;min-height:2.4em;line-height:1.2}.lookCollection .lookCards progress{width:100%;height:6px;accent-color:#527b62}.lookCollection .lookCards .piecebody small{letter-spacing:.04em;font-size:10px}.lookCollection .lookCards.inventory{grid-template-columns:1fr}.lookCollection .lookCards.inventory .piece{flex-direction:row;height:auto}.lookCollection .lookCards.inventory .lookThumb{width:100px;flex:none}.lookCollection .lookCards.inventory h3{min-height:0}.lookCollection .lookCards.inventory .piecebody{min-width:0}.lookCollection .lookCards .piece:focus-visible{outline:2px solid #b49a68;outline-offset:2px}@media(max-width:850px){.lookCollection .lookCards{grid-template-columns:repeat(3,minmax(0,1fr))}.lookCollection .lookCards.gallery:not(.compact):not(.inventory){grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.lookCollection .lookCards{grid-template-columns:repeat(2,minmax(0,1fr))}.lookCollection .lookCards.inventory{grid-template-columns:1fr}}
 .lookDetail .outfitComposition{max-height:none;overflow:visible;align-items:start}.lookDetail .compositionCell .garmentframe{aspect-ratio:auto;display:block;overflow:visible}.lookDetail .compositionCell .photo{height:auto;aspect-ratio:4/3;max-height:none}.lookDetail .compositionCell .photo img{width:100%;height:100%;object-fit:contain}.shopgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.shopgrid .detailpanel{min-width:0;margin:0}.shopgrid .photo{aspect-ratio:3/4;max-height:230px}.shopgrid img{object-fit:contain}.shopgrid a{overflow-wrap:anywhere}.shopgrid button{margin:3px}.shopgrid .detailpanel{align-self:start}
 body[data-theme="champagne"]{--navy:#57443F;--ivory:#F6F0EB;--gold:#E4CBB2;--line:#DED0C6}body[data-theme="champagne"] header,body[data-theme="champagne"] .brandhero{background:#57443F}body[data-theme="champagne"] button:not(.brandtile){background:#705851;border-color:#9B8074}body[data-theme="champagne"] #globalnav button[aria-current]{background:#94766B;color:white}body[data-theme="champagne"] #heroPhoto{background-image:none;background-color:#EDE4DC}body[data-theme="champagne"] .brandtile img{display:none}body[data-theme="champagne"] .brandtile{background:linear-gradient(135deg,#F7EFE8,#D8C3B5);color:#57443F;min-height:150px;justify-content:center}body[data-theme="champagne"] .brandtile strong,body[data-theme="champagne"] .brandtile span{color:#57443F} .profileChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.profileChoices button{display:grid;gap:8px;min-height:100px}.profileChoices button:last-child{background:#57443F}.profileChoices button[aria-pressed=true]{outline:3px solid #C4A46C}.profileChoices strong{font:24px Georgia}.profileChoices small{color:#F6F0EB}#activeProfile{color:var(--ivory);font-size:14px;margin-right:12px}.accountActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}#login{max-width:580px}body[data-theme="champagne"] .hero{background:transparent}
-@media(min-width:651px){.lookCollection .lookCards.inventory{grid-template-columns:repeat(2,minmax(0,1fr))}} .virtualPanel{display:grid;gap:12px}.virtualPanel .photo{max-width:420px;aspect-ratio:2/3}.virtualPanel label{display:block}.virtualPanel textarea{width:100%;min-height:130px}.visualTabs{flex-wrap:wrap}</style><style>.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}.shoppingEdit .shopgrid>.detailpanel,.shoppingEdit .wishlistGrid>.detailpanel{display:flex;flex-direction:column;min-width:0;margin:0;padding:14px;gap:8px}.shoppingEdit .shopgrid .garmentframe,.shoppingEdit .shopgrid .photo{height:auto;aspect-ratio:4/3;min-height:0;overflow:hidden}.shoppingEdit .shopgrid .photo img{width:100%;height:100%;object-fit:contain}.shoppingEdit .shopgrid .garmentframe>small{display:none}.shoppingEdit .shopgrid h3{font-size:17px;margin:0;min-height:2.4em}.shoppingEdit .shopgrid p{margin:0;font-size:13px}.shoppingEdit .shopActions{display:flex;gap:6px;align-items:center;margin-top:auto}.shoppingEdit .shopActions button{padding:9px 10px;min-height:38px;font-size:13px}.shoppingEdit .shopActions button:first-child{flex:1}.shoppingEdit .shopTabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.shoppingEdit .shopTabs button:not(.active){background:white;color:#183347;border:1px solid #ded9cf}.shoppingEdit [hidden]{display:none!important}.shoppingEdit dialog{border:1px solid #ded9cf;border-radius:12px;padding:24px;width:min(520px,90vw);max-height:85vh;overflow:auto;color:#183347}.shoppingEdit dialog::backdrop{background:#18334788}.shoppingEdit .retailerRow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}.shoppingEdit .retailerRow a{color:#183347}.shoppingEdit .shopActions details{position:relative}.shoppingEdit .shopActions details[open]{z-index:2}.shoppingEdit .shopActions details>div{position:absolute;right:0;min-width:160px;background:white;padding:8px;box-shadow:0 4px 20px #0002;border-radius:8px}.shoppingEdit .shopActions details button{width:100%;margin:3px 0}@media(max-width:850px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:1fr}}
+@media(min-width:651px){.lookCollection .lookCards.inventory{grid-template-columns:repeat(2,minmax(0,1fr))}} .virtualPanel{display:grid;gap:12px}.virtualPanel .photo{max-width:420px;aspect-ratio:2/3}.virtualPanel label{display:block}.virtualPanel textarea{width:100%;min-height:130px}.visualTabs{flex-wrap:wrap}
+.relatedLooks{margin:22px 0 16px;border-top:1px solid #ddd9cd;padding-top:16px}
+.relatedLooks h3{margin:0 0 12px}
+.relatedLooks .familyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));max-width:388px;gap:12px}
+.relatedLooks button.familyCard{display:flex;flex-direction:column;align-items:stretch;text-align:left;overflow:hidden;background:#fff;color:#183347;border:1px solid #d9d6cc;border-radius:10px;padding:0;margin:0;width:100%;box-shadow:none}
+.relatedLooks button.familyCard:hover,.relatedLooks button.familyCard:focus-visible{outline:2px solid #ae8b51;outline-offset:2px}
+.relatedLooks .lookThumb{pointer-events:none;aspect-ratio:4/5;width:100%;overflow:hidden;background:#f6f5f1}
+.relatedLooks .lookThumb>.photo,.relatedLooks .lookMini{height:100%;width:100%;aspect-ratio:auto}
+.relatedLooks .lookThumb img{height:100%;width:100%;padding:0;object-fit:contain}
+.relatedLooks .lookMini{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows),minmax(0,1fr))}
+.relatedLooks .lookMini .photo{min-height:0;height:100%;aspect-ratio:auto}
+.relatedLooks .familyCard small{font-size:10px;letter-spacing:1px;padding:12px 12px 4px;white-space:normal}
+.relatedLooks .familyCard strong{font:20px Georgia,serif;padding:0 12px 12px;overflow-wrap:anywhere}
+
+.approvedSwap{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 12px;padding:12px 14px;background:#f6f5f1;border-left:3px solid #b59b63}
+.approvedSwap strong,.approvedSwap span{display:block}
+.approvedSwap strong{margin:4px 0}
+.approvedSwap span{font-size:14px}
+.approvedSwap button{padding:10px 12px;font-size:14px}
+</style><style>.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}.shoppingEdit .shopgrid>.detailpanel,.shoppingEdit .wishlistGrid>.detailpanel{display:flex;flex-direction:column;min-width:0;margin:0;padding:14px;gap:8px}.shoppingEdit .shopgrid .garmentframe,.shoppingEdit .shopgrid .photo{height:auto;aspect-ratio:4/3;min-height:0;overflow:hidden}.shoppingEdit .shopgrid .photo img{width:100%;height:100%;object-fit:contain}.shoppingEdit .shopgrid .garmentframe>small{display:none}.shoppingEdit .shopgrid h3{font-size:17px;margin:0;min-height:2.4em}.shoppingEdit .shopgrid p{margin:0;font-size:13px}.shoppingEdit .shopActions{display:flex;gap:6px;align-items:center;margin-top:auto}.shoppingEdit .shopActions button{padding:9px 10px;min-height:38px;font-size:13px}.shoppingEdit .shopActions button:first-child{flex:1}.shoppingEdit .shopTabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.shoppingEdit .shopTabs button:not(.active){background:white;color:#183347;border:1px solid #ded9cf}.shoppingEdit [hidden]{display:none!important}.shoppingEdit dialog{border:1px solid #ded9cf;border-radius:12px;padding:24px;width:min(520px,90vw);max-height:85vh;overflow:auto;color:#183347}.shoppingEdit dialog::backdrop{background:#18334788}.shoppingEdit .retailerRow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}.shoppingEdit .retailerRow a{color:#183347}.shoppingEdit .shopActions details{position:relative}.shoppingEdit .shopActions details[open]{z-index:2}.shoppingEdit .shopActions details>div{position:absolute;right:0;min-width:160px;background:white;padding:8px;box-shadow:0 4px 20px #0002;border-radius:8px}.shoppingEdit .shopActions details button{width:100%;margin:3px 0}@media(max-width:850px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:1fr}}
 body[data-theme="champagne"]{--navy:#57443F;--ivory:#F6F0EB;--gold:#E4CBB2;--line:#DED0C6}body[data-theme="champagne"] header,body[data-theme="champagne"] .brandhero{background:#57443F}body[data-theme="champagne"] button:not(.brandtile){background:#705851;border-color:#9B8074}body[data-theme="champagne"] #globalnav button[aria-current]{background:#94766B;color:white}body[data-theme="champagne"] #heroPhoto{background-image:none;background-color:#EDE4DC}body[data-theme="champagne"] .brandtile img{display:none}body[data-theme="champagne"] .brandtile{background:linear-gradient(135deg,#F7EFE8,#D8C3B5);color:#57443F;min-height:150px;justify-content:center}body[data-theme="champagne"] .brandtile strong,body[data-theme="champagne"] .brandtile span{color:#57443F} .profileChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.profileChoices button{display:grid;gap:8px;min-height:100px}.profileChoices button:last-child{background:#57443F}.profileChoices button[aria-pressed=true]{outline:3px solid #C4A46C}.profileChoices strong{font:24px Georgia}.profileChoices small{color:#F6F0EB}#activeProfile{color:var(--ivory);font-size:14px;margin-right:12px}.accountActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}#login{max-width:580px}body[data-theme="champagne"] .hero{background:transparent}
 .collectionGallery .piece{display:flex;flex-direction:column}.collectionGallery .piecebody{display:flex;flex-direction:column;flex:1}.collectionGallery .garmentMeta{margin-top:auto;min-height:1.4em;padding-top:6px}.sharePick{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #ddd}.sharePick input{width:auto}.sharePick img{width:65px;height:80px;object-fit:contain}.shareDialog{max-width:min(720px,90vw);max-height:85vh;overflow:auto}.shareDialog .toolbar{flex-wrap:wrap}</style><style>.dressGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:12px 0}.dressGrid .piece{display:flex;flex-direction:column;padding:8px;gap:6px}.dressGrid .piece button{margin-top:auto}.dressGrid .piece strong{font-size:14px}.dressGrid .piece label{font-size:12px}.dressTools,.shoppingEdit .wishTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dressTools input,.shoppingEdit .wishTools input{flex:1 1 180px;min-width:120px}.dressTools select,.shoppingEdit .wishTools select{width:auto;flex:0 1 auto}.shoppingEdit .wishTools button{white-space:nowrap;width:auto;flex:0 0 auto}.shoppingEdit .wishlistGrid>.detailpanel{min-width:0;gap:6px}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:210px;min-height:0;aspect-ratio:auto}.shoppingEdit .wishlistGrid img{object-fit:contain}.shoppingEdit .wishlistGrid h3{min-height:2.5em;margin:0}.shoppingEdit .wishlistGrid p{margin:4px 0}.shoppingEdit .wishlistGrid .toolbar{margin-top:auto;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}.shoppingEdit .wishlistGrid .toolbar button{width:auto;white-space:nowrap}@media(max-width:1000px){.dressGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.dressGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:150px}}</style></head><body><header><div class="headrow"><div><h1>DR<span style="color:#C4A46C">AI</span>N</h1><p>Life, intelligently curated.</p></div><div class="accountActions"><span id="activeProfile" hidden></span><button id="logout" hidden>Switch collection / sign out ↗</button></div></div><nav id="globalnav" hidden aria-label="Main navigation"></nav></header><main><section id="login" class="tile"><h2>Choose your collection</h2><p>Two personal spaces. One beautifully curated life.</p><div class="profileChoices"><button id="chooseAdrian" type="button"><strong>Adrian</strong><small>The Gentleman’s Edit</small></button><button id="chooseTania" type="button"><strong>Tania</strong><small>The Lady’s Edit</small></button></div><p id="profileHint">Select a collection, then sign in with its own account.</p><form id="form" method="post" autocomplete="on"><label>Email<input id="email" name="username" autocapitalize="none" type="email" autocomplete="username" required></label><label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label><label><input type="checkbox" id="remember"> Remember me on this private device</label><small>Apple Passwords can autofill your saved login using Face ID on compatible devices.</small><button id="signin">Sign in</button></form></section><p id="status" role="status"></p><section id="app" hidden><div class="eyebrow">Personal wardrobe &amp; styling companion · Version 2.3.1</div><h2 id="welcome">Welcome to DrAIn</h2><section class="hero"><div class="brandhero"><div class="herocopy"><small>Your personal style companion</small><h2>Style, with intention.</h2><p>A considered wardrobe. A distinctive personal style.<br>A life intelligently curated.</p></div><div id="heroPhoto"></div></div><div id="stats" hidden></div><h2 class="collectiontitle">Your personal collection</h2><div class="grid modules" id="modules"></div></section><div id="detail" hidden></div></section><footer>DrAIn · V2.3.1 · The Virtual Fitting Room</footer></main>
 <style>.importrow{display:grid;grid-template-columns:84px minmax(0,1fr) 32px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.importrow img{width:84px;height:92px;object-fit:contain}.importrow small{grid-column:2/-1}.importrow input,#remember{width:21px;height:21px;vertical-align:middle}.detailpanel summary{cursor:pointer;padding:12px 0;font-weight:bold}.detailpanel a{display:inline-block;color:var(--navy);padding:12px}button:disabled{opacity:.55}</style><script src="supabase.js"></script><script src="fflate.js"></script><script>"use strict";
@@ -1366,6 +1385,23 @@ function dressingRoom(seed = null, source = null, editing = false, suggestion=nu
   };
 }
 
+function relatedLooks(info,x) {
+  const root=x.parent_look_id||x.look_id;
+  const family=looks.filter(l=>l.look_id!==x.look_id && (l.look_id===root||l.parent_look_id===root))
+    .sort((a,b)=>Number(b.look_id===root)-Number(a.look_id===root)||a.look_id.localeCompare(b.look_id));
+  if(!family.length)return;
+  const section=node("section","","relatedLooks"),grid=node("div","","familyGrid");
+  section.append(node("h3","Related Looks"),grid);
+  for(const l of family){
+    const card=btn("",()=>detail("look",l));
+    card.className="familyCard";
+    const role=l.look_id===root?"Signature":"Variation";
+    card.setAttribute("aria-label","Open "+l.look_id+" "+l.name+" · "+role);
+    card.append(lookThumbnail(l,photos("look",l.look_id)[0]),node("small",l.look_id+" · "+role),node("strong",l.name));
+    grid.append(card);
+  }
+  info.append(section);
+}
 function detail(kind, x) {
   const garment = kind === "garment",
     id = garment ? x.item_id : x.look_id,
@@ -1436,7 +1472,7 @@ function detail(kind, x) {
       }
     }
   }
-  if(garment)info.append(btn("Styling possibilities",()=>possibilities(x)));actions231(info,x,garment);
+  if(garment){info.append(btn("Styling possibilities",()=>possibilities(x)));actions231(info,x,true)}else relatedLooks(info,x);
   info.append(wearSummary(garment, id));
   if (garment && owned(id) && x.wearability!=="archived") info.append(btn("Record garment worn", () => wearForm(null, x)));
   panel.append(g);
@@ -1497,6 +1533,7 @@ function detail(kind, x) {
     }
   });
   panel.append(upload, msg);
+  if(!garment)actions231(panel,x,false);
   d.append(panel);
 }
 async function savePhoto(
@@ -3102,6 +3139,20 @@ function outfitChecklist(info, l) {
         text.append(b);
       }
       info.append(row);
+      for(const id of alternatives(c)){
+        if(id===chosen)continue;
+        const option=items.find(item=>item.item_id===id);
+        if(!option)continue;
+        const line=node("div","","approvedSwap"),caption=node("div","");
+        caption.append(node("small","Approved alternative"),node("strong",option.name),node("span",id+" · "+(wearable(id)?fitLabel(option):itemState(option))));
+        line.append(caption);
+        if(wearable(id)){
+          const use=btn("Use for wear record",()=>wearForm(l,null,{component:c,id}));
+          use.setAttribute("aria-label","Use "+option.name+" for wear record");
+          line.append(use);
+        }
+        info.append(line);
+      }
     }
   }
 }
@@ -5032,7 +5083,7 @@ function wearSummary(garment, id) {
 function recordWear(l) {
   wearForm(l, null);
 }
-function wearForm(l, i) {
+function wearForm(l, i, swap=null) {
   const d = page("Record as worn"),
     uid = userId,
     g = generation;
@@ -5048,11 +5099,12 @@ function wearForm(l, i) {
     i
       ? [i.item_id]
       : components
-          .filter((c) => c.look_id === l.look_id && !c.optional)
-          .map(chosenFor)
+          .filter((c) => c.look_id === l.look_id && (!c.optional || c===swap?.component))
+          .map(c=>c===swap?.component?swap.id:chosenFor(c))
           .filter(Boolean),
   );
   const panel = node("div", "", "detailpanel");
+  if(swap)panel.append(node("p","Preselected "+swap.id+" · "+items.find(v=>v.item_id===swap.id).name+" for this wear only. Review the garments before saving.","muted"));
   const picker = node("div", "");
   function draw() {
     picker.replaceChildren();
@@ -5445,7 +5497,11 @@ function actions231(panel,x,garment){
  const id=garment?x.item_id:x.look_id,uid=userId,g=generation,box=node('details','','detailpanel'),msg=node('p','');
  const related=garment?looks.filter(l=>relatedTo(l,id)):looks.filter(l=>l.parent_look_id===id);
  const history=wearRows.filter(r=>garment?r.actual_items?.includes?.(id):r.look_id===id);
- box.append(node('summary',garment?'Manage garment':'Manage look'),node('p',photos(garment?'garment':'look',id).length+' catalogue photos · '+history.length+' wear records · '+(garment?'Associated looks':'Variations')+' · '+(related.map(l=>l.look_id+' '+l.name).join(', ')||'None')));
+ if(garment) box.append(node('summary',garment?'Manage garment':'Manage look'),node('p',photos(garment?'garment':'look',id).length+' catalogue photos · '+history.length+' wear records · '+(garment?'Associated looks':'Variations')+' · '+(related.map(l=>l.look_id+' '+l.name).join(', ')||'None')));
+ else {
+   const n=photos("look",id).length;
+   box.append(node("summary","Look administration"),node("p",n+" catalogue photo"+(n===1?"":"s")+" · "+(wearError?"Wear history unavailable":history.length+" wear record"+(history.length===1?"":"s"))+" · "+related.length+" variation"+(related.length===1?"":"s")));
+ }
  async function change(action,replacement=null){
  if(!box.isConnected||uid!==userId||g!==generation)return;
  if(action.startsWith('delete')?prompt('Permanent deletion. Type '+id+' to confirm. Linked records may prevent deletion.')!==id:!confirm(action+' '+id+(replacement?' with '+replacement+' across all direct look components and archive the original. Review descriptions afterwards':'')+'?'))return;
