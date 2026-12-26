@@ -2010,7 +2010,72 @@ async function studioPanel(d){
  await refresh().catch(fail);
 }
 
+let portraitBusy=false;
+async function portraitPanel(d){
+ const uid=userId,gen=generation;
+ if(!uid||!looks.length)return;
+ const panel=node("section","","detailpanel"), msg=node("p",""), note=node("p",""),go=btn("Install 52 try-ons",run),bar=node("progress","");
+ panel.hidden=bar.hidden=true;msg.setAttribute("role","status");bar.style.width="100%";
+ panel.append(node("h3","Personal virtual try-on"),note,go,bar,msg);d.append(panel);
+ const current=()=>uid===userId&&gen===generation&&panel.isConnected;
+ const path=r=>uid+"/outfit-visuals/studio-"+r.sha256+".jpg";
+ const done=r=>(prefs.virtual_images?.[r.look_id+"|ai"]||[]).some(x=>x.path===path(r));
+ let rows=[];
+ function update(){
+   const n=rows.filter(done).length;
+   note.textContent=profileName+" · "+n+" of "+rows.length+" portraits saved. Open a look and select AI Try-On to see your portrait.";
+   go.textContent=n===rows.length?"All try-ons saved":n?"Resume remaining try-ons":"Install 52 try-ons";
+   go.disabled=portraitBusy||n===rows.length;
+   bar.max=rows.length;bar.value=n;
+ }
+ async function run(){
+   if(!current()||portraitBusy||rows.length!==52)return;
+   portraitBusy=true;bar.hidden=false;update();
+   let active="";
+   try {
+    for(const r of rows){
+     if(!current())return;
+     if(done(r))continue;
+     active=r.look_id+" · "+r.look_name;
+     msg.textContent="Saving "+active+". Keep this page open.";
+     const result=await db.from("drain_portrait_queue").select("jpeg").eq("user_id",uid).eq("look_id",r.look_id).single();
+     if(result.error)throw result.error;
+     const blob=new Blob([Uint8Array.from(atob(result.data.jpeg),c=>c.charCodeAt(0))],{type:"image/jpeg"});
+     if(await digest(blob)!==r.sha256)throw Error("Portrait verification failed");
+     if(!current())return;
+     const bucket=db.storage.from("buddai-photos");
+     const put=await bucket.upload(path(r),blob,{contentType:"image/jpeg",upsert:false});
+     if(!current())return;
+     if(put.error){
+      const saved=await bucket.download(path(r));
+      if(saved.error||!saved.data||await digest(saved.data)!==r.sha256)throw put.error;
+     }
+     if(!current())return;
+     const linked=await db.rpc("drain_attach_portrait",{p_look:r.look_id,p_hash:r.sha256});
+     if(linked.error)throw linked.error;
+     if(!current())return;
+     prefs.virtual_images=linked.data;
+     if(!done(r))throw Error("Save not confirmed");
+     update();
+    }
+    msg.textContent="All 52 portraits saved. Your inspiration and real photographs are unchanged.";
+   }catch(e){if(current())msg.textContent="Paused at "+active+". "+(e.message||"Check your connection.")+" Tap the button to retry."}
+   finally{portraitBusy=false;if(current())update()}
+ }
+ try{
+  const q=await db.from("drain_portrait_queue").select("look_id,look_name,sha256").eq("user_id",uid).order("look_id");
+  if(!current())return;
+  if(q.error)throw q.error;
+  rows=q.data;
+  if(!rows.length)return;
+  panel.hidden=false;
+  if(rows.length!==52||rows.some(r=>!looks.some(l=>l.look_id===r.look_id&&l.name===r.look_name)))throw Error("Check that all 52 look IDs and names still match.");
+  update();
+ }catch(e){if(current()){panel.hidden=false;go.disabled=true;msg.textContent=e.message||"Could not load try-ons. Reopen Manage."}}
+}
+
 function manage(d) {
+  portraitPanel(d);
   studioPanel(d);
   d.append(btn("Wardrobe Insights", insights),btn("Export private account snapshot",snapshot231));photoTools(d);
   d.append(btn("Intelligent catalogue import", intelligentImport));
@@ -4653,11 +4718,12 @@ function modelSettings() {
   };
 }
 function virtualView(body, l, kind) {
+  const token=crypto.randomUUID(); body.dataset.trySession=token;
   body.replaceChildren();
   body.className = "virtualPanel";
   const uid = userId,
     g = generation,
-    valid = () => uid === userId && g === generation && body.isConnected;
+    valid = () => uid === userId && g === generation && body.isConnected && body.dataset.trySession===token && msg.isConnected;
   const key = l.look_id + "|" + kind,
     records = (prefs.virtual_images || {})[key] || [];
   body.append(
@@ -4669,8 +4735,10 @@ function virtualView(body, l, kind) {
     ),
   );
   for (const r of records) {
+    const visual=picture({display_path:r.path},l.name);
+    visual.style.cssText="width:100%;aspect-ratio:2/3;height:auto;max-height:74vh;min-height:0";
     body.append(
-      picture({ display_path: r.path }, l.name),
+      visual,
       node("small", r.label || "Actual photograph"),
     );
   }
@@ -4686,6 +4754,12 @@ function virtualView(body, l, kind) {
       pose,
       btn("Personal AI model", modelSettings),
     );
+    const temp=file231(), tmpBody=file231();
+    temp.setAttribute("aria-label","Temporary face");tmpBody.setAttribute("aria-label","Temporary full length");
+    const oneOff=node("details","");
+    oneOff.open=!prefs.ai_model?.face;
+    oneOff.append(node("summary","Use photos for this try-on only"),node("p","Temporary photos stay on this device. Your exported sheet includes these private images. Share only with a service you trust."),node("label","Face"),temp,node("label","Full length (optional)"),tmpBody);
+    body.append(oneOff,node("p","Export one sheet and attach it in ChatGPT. Ask for a full-length try-on using the directions on the sheet. Save the result below after review.","muted"));
     const context=[l.name,l.description,...(l.occasions||[]),...(l.seasons||[])].join(" ");
     bg.value=/club|golf/i.test(context)?"The Country Club":/tuxedo|black tie|gala/i.test(context)?"The Grand Hotel":/summer|resort|beach/i.test(context)?"The Riviera":/business|city/i.test(context)?"The Mayfair":/winter|fall/i.test(context)?"The Library":"The Studio";
     body.append(node("small","Suggested setting based on look details. Choose any setting or pose."));
@@ -4699,9 +4773,10 @@ function virtualView(body, l, kind) {
         optional: c.optional,
       }))
       .filter((x) => x.i);
+    const cover=photos("look",l.look_id)[0];
     function update() {
       const m = prefs.ai_model || {};
-      prompt.value = `Create a realistic full-length 2:3 fashion portrait for DrAIn look ${l.look_id} ${l.name}. Preserve the original facial reference, age ${m.age || "as shown"}, height ${m.height || "as shown"}, weight ${m.weight || "as shown"}. Background: ${settings231[bg.value]}. Pose: ${pose.value}. Show footwear. Garments: ${chosen.map((x) => x.i.item_id + " " + x.i.name + (x.optional ? " (optional)" : "")).join("; ")}. Use supplied garment references; do not invent accessories. This is a styling visualization, not a fit guarantee.`;
+      prompt.value = `Create a realistic full-length 2:3 fashion portrait for DrAIn look ${l.look_id} ${l.name}. Use the face for identity and the full-length photo for proportions. The outfit cover is for styling only. Follow the listed garments over the cover. One person, no collage. Preserve natural features, age ${m.age || "as shown"}, height ${m.height || "as shown"}, weight ${m.weight || "as shown"}. Background: ${settings231[bg.value]}. Pose: ${pose.value}. Show footwear. Garments: ${chosen.map((x) => x.i.item_id + " " + x.i.name + (x.optional ? " (optional)" : "")).join("; ")}. Use supplied garment references; do not invent accessories. This is a styling visualization, not a fit guarantee.`;
     }
     bg.onchange = pose.onchange = update;
     update();
@@ -4719,15 +4794,16 @@ function virtualView(body, l, kind) {
       btn("Export reference sheet", async () => {
         try {
           const m = prefs.ai_model || {};
-          if (!m.face)
-            throw Error("Save your original facial reference first.");
+          if (!m.face&&!temp.files.length)
+            throw Error("Choose a temporary face photo or save a personal model first.");
           const refs = [
-            { path: m.face, label: "Original face" },
-            ...(m.body ? [{ path: m.body, label: "Body reference" }] : []),
+            { local:temp.files[0],path: m.face, label: "Face · identity" },
+            ...(tmpBody.files.length||(!temp.files.length&&m.body) ? [{local:tmpBody.files[0],path: m.body, label: "Body · proportions" }] : []),
+            ...(cover ? [{path:cover.display_path||cover.original_path,label:"Lookbook · styling only"}] : []),
             ...chosen.map((x) => {
               const p =
                 photos("garment", x.i.item_id).find(
-                  (p) => p.photo_type === "actual",
+                  (p) => p.photo_type === (x.i.preferred_photo==="reference"?"reference":"actual"),
                 ) || photos("garment", x.i.item_id)[0];
               return {
                 path: p?.display_path || p?.original_path,
@@ -4736,8 +4812,17 @@ function virtualView(body, l, kind) {
             }),
           ];
           const c = document.createElement("canvas");
+          update();
+          const test=c.getContext("2d");test.font="22px sans-serif";
+          const lines=[""];
+          for(const word of prompt.value.split(/\s+/)){
+            const line=lines.at(-1)+" "+word;
+            if(test.measureText(line).width>1140)lines.push(word);
+            else lines[lines.length-1]=line.trim();
+          }
+          const header=94+lines.length*30;
           c.width = 1200;
-          c.height = 100 + Math.ceil(refs.length / 3) * 390;
+          c.height = header + Math.ceil(refs.length / 3) * 390;
           const ctx = c.getContext("2d");
           ctx.fillStyle = "#fff";
           ctx.fillRect(0, 0, c.width, c.height);
@@ -4748,17 +4833,19 @@ function virtualView(body, l, kind) {
             25,
             45,
           );
+          ctx.font="22px sans-serif";
+          lines.forEach((line,n)=>ctx.fillText(line,25,82+n*30,1140));
           for (let n = 0; n < refs.length; n++) {
             const r = refs[n],
               x = (n % 3) * 400,
-              y = 100 + Math.floor(n / 3) * 390;
+              y = header + Math.floor(n / 3) * 390;
             ctx.font = "18px sans-serif";
             ctx.fillText(r.label.slice(0, 38), x + 12, y + 365);
-            if (!r.path) {
+            if (!r.path&&!r.local) {
               ctx.fillText("Photo unavailable", x + 12, y + 100);
               continue;
             }
-            if(!valid()||!r.path.startsWith(uid+"/"))throw Error("Invalid private reference"); const a = await db.storage.from("buddai-photos").download(r.path);
+            if(r.local&&(!["image/jpeg","image/png","image/webp"].includes(r.local.type)||r.local.size>10485760))throw Error("Use JPEG, PNG or WebP up to 10 MB.");if(!valid()||(!r.local&&!r.path.startsWith(uid+"/")))throw Error("Invalid private reference"); const a = r.local?{data:r.local}:await db.storage.from("buddai-photos").download(r.path);
             if (a.error) throw a.error;
             const u = URL.createObjectURL(a.data);
             try {
@@ -4782,7 +4869,7 @@ function virtualView(body, l, kind) {
           a.href = c.toDataURL("image/jpeg", 0.9);
           a.download = "DrAIn-" + l.look_id + "-reference.jpg";
           a.click();
-          msg.textContent = "Upload the sheet and copied prompt to ChatGPT.";
+          msg.textContent = "Attach the private sheet in ChatGPT. The directions are included.";
         } catch (e) {
           msg.textContent = e.message;
         }
