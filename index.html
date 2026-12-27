@@ -93,9 +93,22 @@ dialog.itemChooser{padding:20px;width:min(460px,94vw);max-height:90dvh;border:1p
 }
 .lookDetail .cropThumb .photo{position:relative}
 .lookDetail .cropThumb .photo img{position:absolute;max-width:none;max-height:none;width:var(--scale);height:auto;left:calc(50% + var(--x));top:calc(50% + var(--y));transform:translate(-50%,-50%);padding:0}
+#detail .model232{max-width:910px;margin:auto;display:grid;gap:12px;padding:16px}
+.model232 .measure232,.model232 .refs232{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.model232 .refs232{grid-template-columns:repeat(2,minmax(0,1fr))}
+.model232 input{display:block;margin:4px 0 0;width:100%;padding:8px;min-height:42px}
+.model232 .ref232{margin:6px 0;display:grid;place-items:center;grid-template-rows:minmax(0,1fr);height:clamp(128px,calc(100dvh - 594px),290px);background:#f6f5f1;border-radius:8px;overflow:hidden}
+#detail .ref232 .photo,#detail .ref232 img{width:100%;height:100%;max-height:100%;min-height:0;object-fit:contain;aspect-ratio:auto;margin:0}
+.ref232 .photo small{display:none}
+.actions232{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.virtualPanel,.virtualPanel>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.virtualPanel .sheet232 img{display:block;width:100%;height:auto;border:1px solid var(--line);-webkit-touch-callout:default;margin:8px 0}
+.sheet232 a{display:inline-block;padding:12px;color:var(--navy);text-decoration:underline}
+.virtualPanel [role=status]:empty{display:none}
+@media(max-width:580px){.model232 .refs232{grid-template-columns:1fr}.model232 .measure232{gap:6px}}
 </style><style>.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}.shoppingEdit .shopgrid>.detailpanel,.shoppingEdit .wishlistGrid>.detailpanel{display:flex;flex-direction:column;min-width:0;margin:0;padding:14px;gap:8px}.shoppingEdit .shopgrid .garmentframe,.shoppingEdit .shopgrid .photo{height:auto;aspect-ratio:4/3;min-height:0;overflow:hidden}.shoppingEdit .shopgrid .photo img{width:100%;height:100%;object-fit:contain}.shoppingEdit .shopgrid .garmentframe>small{display:none}.shoppingEdit .shopgrid h3{font-size:17px;margin:0;min-height:2.4em}.shoppingEdit .shopgrid p{margin:0;font-size:13px}.shoppingEdit .shopActions{display:flex;gap:6px;align-items:center;margin-top:auto}.shoppingEdit .shopActions button{padding:9px 10px;min-height:38px;font-size:13px}.shoppingEdit .shopActions button:first-child{flex:1}.shoppingEdit .shopTabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.shoppingEdit .shopTabs button:not(.active){background:white;color:#183347;border:1px solid #ded9cf}.shoppingEdit [hidden]{display:none!important}.shoppingEdit dialog{border:1px solid #ded9cf;border-radius:12px;padding:24px;width:min(520px,90vw);max-height:85vh;overflow:auto;color:#183347}.shoppingEdit dialog::backdrop{background:#18334788}.shoppingEdit .retailerRow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}.shoppingEdit .retailerRow a{color:#183347}.shoppingEdit .shopActions details{position:relative}.shoppingEdit .shopActions details[open]{z-index:2}.shoppingEdit .shopActions details>div{position:absolute;right:0;min-width:160px;background:white;padding:8px;box-shadow:0 4px 20px #0002;border-radius:8px}.shoppingEdit .shopActions details button{width:100%;margin:3px 0}@media(max-width:850px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.shoppingEdit .shopgrid,.shoppingEdit .wishlistGrid{grid-template-columns:1fr}}
 body[data-theme="champagne"]{--navy:#57443F;--ivory:#F6F0EB;--gold:#E4CBB2;--line:#DED0C6}body[data-theme="champagne"] header,body[data-theme="champagne"] .brandhero{background:#57443F}body[data-theme="champagne"] button:not(.brandtile){background:#705851;border-color:#9B8074}body[data-theme="champagne"] #globalnav button[aria-current]{background:#94766B;color:white}body[data-theme="champagne"] #heroPhoto{background-image:none;background-color:#EDE4DC}body[data-theme="champagne"] .brandtile img{display:none}body[data-theme="champagne"] .brandtile{background:linear-gradient(135deg,#F7EFE8,#D8C3B5);color:#57443F;min-height:150px;justify-content:center}body[data-theme="champagne"] .brandtile strong,body[data-theme="champagne"] .brandtile span{color:#57443F} .profileChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.profileChoices button{display:grid;gap:8px;min-height:100px}.profileChoices button:last-child{background:#57443F}.profileChoices button[aria-pressed=true]{outline:3px solid #C4A46C}.profileChoices strong{font:24px Georgia}.profileChoices small{color:#F6F0EB}#activeProfile{color:var(--ivory);font-size:14px;margin-right:12px}.accountActions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}#login{max-width:580px}body[data-theme="champagne"] .hero{background:transparent}
-.collectionGallery .piece{display:flex;flex-direction:column}.collectionGallery .piecebody{display:flex;flex-direction:column;flex:1}.collectionGallery .garmentMeta{margin-top:auto;min-height:1.4em;padding-top:6px}.sharePick{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #ddd}.sharePick input{width:auto}.sharePick img{width:65px;height:80px;object-fit:contain}.shareDialog{max-width:min(720px,90vw);max-height:85vh;overflow:auto}.shareDialog .toolbar{flex-wrap:wrap}</style><style>.dressGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:12px 0}.dressGrid .piece{display:flex;flex-direction:column;padding:8px;gap:6px}.dressGrid .piece button{margin-top:auto}.dressGrid .piece strong{font-size:14px}.dressGrid .piece label{font-size:12px}.dressTools,.shoppingEdit .wishTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dressTools input,.shoppingEdit .wishTools input{flex:1 1 180px;min-width:120px}.dressTools select,.shoppingEdit .wishTools select{width:auto;flex:0 1 auto}.shoppingEdit .wishTools button{white-space:nowrap;width:auto;flex:0 0 auto}.shoppingEdit .wishlistGrid>.detailpanel{min-width:0;gap:6px}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:210px;min-height:0;aspect-ratio:auto}.shoppingEdit .wishlistGrid img{object-fit:contain}.shoppingEdit .wishlistGrid h3{min-height:2.5em;margin:0}.shoppingEdit .wishlistGrid p{margin:4px 0}.shoppingEdit .wishlistGrid .toolbar{margin-top:auto;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}.shoppingEdit .wishlistGrid .toolbar button{width:auto;white-space:nowrap}@media(max-width:1000px){.dressGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.dressGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:150px}}</style></head><body><header><div class="headrow"><div><h1>DR<span style="color:#C4A46C">AI</span>N</h1><p>Life, intelligently curated.</p></div><div class="accountActions"><span id="activeProfile" hidden></span><button id="logout" hidden>Switch collection / sign out ↗</button></div></div><nav id="globalnav" hidden aria-label="Main navigation"></nav></header><main><section id="login" class="tile"><h2>Choose your collection</h2><p>Two personal spaces. One beautifully curated life.</p><div class="profileChoices"><button id="chooseAdrian" type="button"><strong>Adrian</strong><small>The Gentleman’s Edit</small></button><button id="chooseTania" type="button"><strong>Tania</strong><small>The Lady’s Edit</small></button></div><p id="profileHint">Select a collection, then sign in with its own account.</p><form id="form" method="post" autocomplete="on"><label>Email<input id="email" name="username" autocapitalize="none" type="email" autocomplete="username" required></label><label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label><label><input type="checkbox" id="remember"> Remember me on this private device</label><small>Apple Passwords can autofill your saved login using Face ID on compatible devices.</small><button id="signin">Sign in</button></form></section><p id="status" role="status"></p><section id="app" hidden><div class="eyebrow">Personal wardrobe &amp; styling companion · Version 2.3.1</div><h2 id="welcome">Welcome to DrAIn</h2><section class="hero"><div class="brandhero"><div class="herocopy"><small>Your personal style companion</small><h2>Style, with intention.</h2><p>A considered wardrobe. A distinctive personal style.<br>A life intelligently curated.</p></div><div id="heroPhoto"></div></div><div id="stats" hidden></div><h2 class="collectiontitle">Your personal collection</h2><div class="grid modules" id="modules"></div></section><div id="detail" hidden></div></section><footer>DrAIn · V2.3.1 · The Virtual Fitting Room</footer></main>
+.collectionGallery .piece{display:flex;flex-direction:column}.collectionGallery .piecebody{display:flex;flex-direction:column;flex:1}.collectionGallery .garmentMeta{margin-top:auto;min-height:1.4em;padding-top:6px}.sharePick{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #ddd}.sharePick input{width:auto}.sharePick img{width:65px;height:80px;object-fit:contain}.shareDialog{max-width:min(720px,90vw);max-height:85vh;overflow:auto}.shareDialog .toolbar{flex-wrap:wrap}</style><style>.dressGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:12px 0}.dressGrid .piece{display:flex;flex-direction:column;padding:8px;gap:6px}.dressGrid .piece button{margin-top:auto}.dressGrid .piece strong{font-size:14px}.dressGrid .piece label{font-size:12px}.dressTools,.shoppingEdit .wishTools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dressTools input,.shoppingEdit .wishTools input{flex:1 1 180px;min-width:120px}.dressTools select,.shoppingEdit .wishTools select{width:auto;flex:0 1 auto}.shoppingEdit .wishTools button{white-space:nowrap;width:auto;flex:0 0 auto}.shoppingEdit .wishlistGrid>.detailpanel{min-width:0;gap:6px}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:210px;min-height:0;aspect-ratio:auto}.shoppingEdit .wishlistGrid img{object-fit:contain}.shoppingEdit .wishlistGrid h3{min-height:2.5em;margin:0}.shoppingEdit .wishlistGrid p{margin:4px 0}.shoppingEdit .wishlistGrid .toolbar{margin-top:auto;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}.shoppingEdit .wishlistGrid .toolbar button{width:auto;white-space:nowrap}@media(max-width:1000px){.dressGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.dressGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shoppingEdit .wishlistGrid .photo,.shoppingEdit .wishlistGrid .garmentframe{height:150px}}</style></head><body><header><div class="headrow"><div><h1>DR<span style="color:#C4A46C">AI</span>N</h1><p>Life, intelligently curated.</p></div><div class="accountActions"><span id="activeProfile" hidden></span><button id="logout" hidden>Switch collection / sign out ↗</button></div></div><nav id="globalnav" hidden aria-label="Main navigation"></nav></header><main><section id="login" class="tile"><h2>Choose your collection</h2><p>Two personal spaces. One beautifully curated life.</p><div class="profileChoices"><button id="chooseAdrian" type="button"><strong>Adrian</strong><small>The Gentleman’s Edit</small></button><button id="chooseTania" type="button"><strong>Tania</strong><small>The Lady’s Edit</small></button></div><p id="profileHint">Select a collection, then sign in with its own account.</p><form id="form" method="post" autocomplete="on"><label>Email<input id="email" name="username" autocapitalize="none" type="email" autocomplete="username" required></label><label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label><label><input type="checkbox" id="remember"> Remember me on this private device</label><small>Apple Passwords can autofill your saved login using Face ID on compatible devices.</small><button id="signin">Sign in</button></form></section><p id="status" role="status"></p><section id="app" hidden><div class="eyebrow">Personal wardrobe &amp; styling companion · Version 2.3.2</div><h2 id="welcome">Welcome to DrAIn</h2><section class="hero"><div class="brandhero"><div class="herocopy"><small>Your personal style companion</small><h2>Style, with intention.</h2><p>A considered wardrobe. A distinctive personal style.<br>A life intelligently curated.</p></div><div id="heroPhoto"></div></div><div id="stats" hidden></div><h2 class="collectiontitle">Your personal collection</h2><div class="grid modules" id="modules"></div></section><div id="detail" hidden></div></section><footer>DrAIn · V2.3.2 · The Virtual Fitting Room</footer></main>
 <style>.importrow{display:grid;grid-template-columns:84px minmax(0,1fr) 32px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.importrow img{width:84px;height:92px;object-fit:contain}.importrow small{grid-column:2/-1}.importrow input,#remember{width:21px;height:21px;vertical-align:middle}.detailpanel summary{cursor:pointer;padding:12px 0;font-weight:bold}.detailpanel a{display:inline-block;color:var(--navy);padding:12px}button:disabled{opacity:.55}</style><script src="supabase.js"></script><script src="fflate.js"></script><script>"use strict";
 const $ = (id) => document.getElementById(id);
 const status = (t) => {
@@ -2685,7 +2698,7 @@ async function exportCatalogue(withPhotos) {
   try {
     status("Preparing private export…");
     const pack = {
-      version: "2.3.1",
+      version: "2.3.2",
       exported_at: new Date().toISOString(),
       items: items.map(({ user_id, ...x }) => x),
       looks: looks.map(({ user_id, ...x }) => x),
@@ -3463,7 +3476,7 @@ function buildChoices(info,l,visual,fold,initial,resume){
    const add=extras.size?" · "+extras.size+" extra"+(extras.size===1?"":"s"):"";
    summary.replaceChildren(node("strong",match?.name||"Custom combination"),node("span",count+" of "+used.length+" essentials"+change+add));
    if(missing)summary.append(node("span","Unavailable pieces are excluded from wear records."));
-   review.textContent="Review "+ids().length+" piece"+(ids().length===1?"":"s")+" →";
+   review.textContent="Record outfit worn ("+ids().length+" piece"+(ids().length===1?"":"s")+") →";
    review.disabled=!ids().length;
    const redraw=()=>{fold.replaceChildren(node("summary","View detailed outfit board"));if(fold.open)lookBoard(fold,l,picks)};
    fold.ontoggle=redraw;redraw();
@@ -3493,7 +3506,7 @@ function lookVisual(l){
    }else if(extraIds.length)note.textContent=current.name+" reference · See My Outfit for the full selection.";
    if(mode==="outfit")return;
    else if(mode==="cover")body.append(picture(coverOf(current),current.name,()=>{if(activeMode==="cover")show("outfit")}));
-   else virtualView(body,current,mode);
+   else virtualView(body,current,mode,[...essential(l).map(c=>selection.get(c)||c.item_id),...extraIds]);
  }
  for(const [key,title] of [["cover","Inspiration"],["outfit","My Outfit"],["ai","AI Try-On"],["actual","Me Wearing It"]]){
     const b=btn(title,()=>show(key));b.dataset.mode=key;bar.append(b);
@@ -5056,66 +5069,97 @@ async function upload231(f, path) {
   if (r.error) throw r.error;
   return path;
 }
-function modelSettings() {
-  const d = page("My Personal AI Model"),
-    uid = userId,
-    g = generation,
-    m = prefs.ai_model || {},
-    f = node("form", "", "detailpanel editor"),
-    fields = {};
-  for (const [k, label] of [
-    ["height", "Height"],
-    ["weight", "Weight"],
-    ["age", "Age"],
-  ]) {
-    const l = node("label", label),
-      i = node("input", "");
-    i.value = m[k] || "";
-    fields[k] = i;
-    l.append(i);
-    f.append(l);
+async function privateBlob(path,uid){
+  if(!uid || userId!==uid || !path?.startsWith(uid+"/")) throw Error("Invalid private reference");
+  const {data,error}=await db.storage.from("buddai-photos").download(path);
+  if(error||!data) throw Error("Cannot read the saved photo. Check your connection and retry.");
+  return data;
+}
+async function validatedPhoto(file){
+  if(!file || !["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10485760)
+    throw Error("Choose a JPEG, PNG or WebP up to 10 MB.");
+  const url=URL.createObjectURL(file);
+  try{
+    const im=new Image();im.src=url;await im.decode();
+  }catch{throw Error("Cannot open this photo. Try a JPEG instead.")}
+  finally{URL.revokeObjectURL(url)}
+  return digest(file);
+}
+async function storeUnique(file,path,hash,uid){
+  if(userId!==uid)throw Error("Session changed");
+  try{return await upload231(file,path)}
+  catch(error){
+    // A previous submission may have uploaded the file before the profile save failed.
+    const existing=await privateBlob(path,uid).catch(()=>null);
+    if(existing && await digest(existing)===hash)return path;
+    throw error;
   }
-  const face = file231(),
-    body = file231(),
-    msg = node("p", "");
-  f.append(
-    node("p", "Original facial reference (private)"),
-    picture(m.face ? { display_path: m.face } : null, "Facial reference"),
-    face,
-    node("p", "Optional full-length reference"),
-    picture(m.body ? { display_path: m.body } : null, "Body reference"),
-    body,
-    node("button", "Save personal model"),
-    msg,
-  );
+}
+function modelSettings() {
+  const d=page("My Personal AI Model"),uid=userId,g=generation,
+    f=node("form","","detailpanel model232"),fields={},inputs={},tiles={},
+    measures=node("div","","measure232"),refs=node("div","","refs232"),
+    save=node("button","Save personal model"),msg=node("span","");
+  let m=prefs.ai_model||{};
+  const active=()=>uid===userId&&g===generation&&f.isConnected;
+  msg.setAttribute("role","status");
+  for(const k of ["height","weight","age"]){
+    const label=node("label",k[0].toUpperCase()+k.slice(1)),input=node("input","");
+    input.value=m[k]||"";fields[k]=input;label.append(input);measures.append(label);
+  }
+  function draw(k){
+    const slot=tiles[k],file=inputs[k].files[0];
+    if(file){
+      const img=node("img","");img.alt="Selected "+k;img.src=URL.createObjectURL(file);urls.add(img.src);
+      slot.replaceChildren(img);
+    }else slot.replaceChildren(m[k]?picture({display_path:m[k]},k+" reference"):node("span","No photo saved"));
+  }
+  for(const [k,title] of [["face","Face"],["body","Full length · optional"]]){
+    const box=node("div",""),input=file231(),slot=node("div","","ref232");
+    input.setAttribute("aria-label",title);inputs[k]=input;tiles[k]=slot;
+    input.onchange=()=>{draw(k);msg.textContent="Unsaved changes"};
+    box.append(node("strong",title),slot,input);refs.append(box);draw(k);
+  }
+  const actions=node("div","","actions232");actions.append(save,msg);
+  f.append(measures,refs,node("div","Private to your collection. Choose a file only to add or replace a photo.","muted"),actions);
   d.append(f);
-  f.onsubmit = async (e) => {
-    e.preventDefault();
-    const b = f.querySelector("button");
-    b.disabled = true;
-    try {
-      const next = { ...m };
-      for (const k in fields) next[k] = fields[k].value.trim();
-      for (const [k, input] of [
-        ["face", face],
-        ["body", body],
-      ])
-        if (input.files[0])
-          next[k] = await upload231(
-            input.files[0],
-            uid + "/ai-model/" + crypto.randomUUID(),
-          );
-      if (uid !== userId || g !== generation) throw Error("Session changed");
-      await saveShoppingPrefs({ ai_model: next });
-      msg.textContent = "Saved privately.";
-    } catch (e) {
-      msg.textContent = e.message;
-    } finally {
-      b.disabled = false;
-    }
+  f.onsubmit=async e=>{
+    e.preventDefault();if(save.disabled||!active())return;
+    const selected=Object.keys(inputs).filter(k=>inputs[k].files.length);
+    const next={...m};
+    for(const k in fields)next[k]=fields[k].value.trim();
+    for(const el of f.elements)el.disabled=true;
+    try{
+      msg.textContent="Checking photographs…";
+      const hashes={};
+      for(const k of selected)hashes[k]=await validatedPhoto(inputs[k].files[0]);
+      for(const k of ["face","body"]){
+        if(!selected.length||!m[k])continue;
+        if(!active())return;
+        next[k+"Hash"]=m[k+"Hash"]||await digest(await privateBlob(m[k],uid));
+      }
+      if(selected.length&&(hashes.face||next.faceHash)===(hashes.body||next.bodyHash))
+        throw Error("Choose different photos for face and full length.");
+      let uploads=0;
+      for(const k of selected){
+        if(!active())return;
+        const hash=hashes[k];
+        if(hash===next[k+"Hash"])continue;
+        msg.textContent="Saving "+k+" photo…";
+        next[k]=await storeUnique(inputs[k].files[0],uid+"/ai-model/"+hash,hash,uid);
+        next[k+"Hash"]=hash;uploads++;
+      }
+      if(!active())return;
+      if(JSON.stringify(next)!==JSON.stringify(m))await saveShoppingPrefs({ai_model:next});
+      if(!active())return;
+      m=next;
+      for(const k of selected){inputs[k].value="";draw(k)}
+      msg.textContent=uploads?"Saved privately.":"Saved. No new photos uploaded.";
+    }catch(error){msg.textContent=error.message||"Save failed. Please retry."}
+    finally{for(const el of f.elements)el.disabled=false}
   };
 }
-function virtualView(body, l, kind) {
+function virtualView(body, l, kind, selected) {
   const token=crypto.randomUUID(); body.dataset.trySession=token;
   body.replaceChildren();
   body.className = "virtualPanel";
@@ -5143,6 +5187,7 @@ function virtualView(body, l, kind) {
   const msg = node("p", ""),
     file = file231();
   if (kind === "ai") {
+    body.append(node("h3","Create a new try-on"),node("div","Choose a background and pose for your next reference sheet. Saved pictures stay the same.","muted"));
     const bg = select(Object.keys(settings231), "Background"),
       pose = select(["Relaxed", "Formal", "Walking"], "Pose");
     body.append(
@@ -5157,24 +5202,28 @@ function virtualView(body, l, kind) {
     const oneOff=node("details","");
     oneOff.open=!prefs.ai_model?.face;
     oneOff.append(node("summary","Use photos for this try-on only"),node("p","Temporary photos stay on this device. Your exported sheet includes these private images. Share only with a service you trust."),node("label","Face"),temp,node("label","Full length (optional)"),tmpBody);
-    body.append(oneOff,node("p","Export one sheet and attach it in ChatGPT. Ask for a full-length try-on using the directions on the sheet. Save the result below after review.","muted"));
+    body.append(oneOff,node("p","Preview the private sheet, then share it with ChatGPT to generate your portrait. Save the finished portrait below.","muted"));
     const context=[l.name,l.description,...(l.occasions||[]),...(l.seasons||[])].join(" ");
     bg.value=/club|golf/i.test(context)?"The Country Club":/tuxedo|black tie|gala/i.test(context)?"The Grand Hotel":/summer|resort|beach/i.test(context)?"The Riviera":/business|city/i.test(context)?"The Mayfair":/winter|fall/i.test(context)?"The Library":"The Studio";
     body.append(node("small","Suggested setting based on look details. Choose any setting or pose."));
     const prompt = node("textarea", "");prompt.rows=7;prompt.style.width="100%";
     prompt.readOnly = true;
-    const chosen = components
-      .filter((c) => c.look_id === l.look_id)
-      .sort((a, b) => categoryRank(a.item_id) - categoryRank(b.item_id))
-      .map((c) => ({
-        i: items.find((i) => i.item_id === (chosenFor(c) || c.item_id)),
-        optional: c.optional,
-      }))
-      .filter((x) => x.i);
-    const cover=photos("look",l.look_id)[0];
+    const chosen=[...new Set(selected)].sort((a,b)=>categoryRank(a)-categoryRank(b)).map(id=>({i:items.find(i=>i.item_id===id)})).filter(x=>x.i);
+    const cover=coverOf(l);
+    const result=node("div","","sheet232"),status=node("div","");
+    status.setAttribute("role","status");
+    const prepare=btn("Preview reference sheet",buildSheet);
+    let serial=0,previewURL;
+    function invalidate(){
+      serial++;prepare.disabled=false;
+      if(previewURL){URL.revokeObjectURL(previewURL);urls.delete(previewURL);previewURL=null}
+      result.replaceChildren();status.textContent="";
+    }
+    temp.onchange=tmpBody.onchange=()=>update();
     function update() {
       const m = prefs.ai_model || {};
-      prompt.value = `Create a realistic full-length 2:3 fashion portrait for DrAIn look ${l.look_id} ${l.name}. Use the face for identity and the full-length photo for proportions. The outfit cover is for styling only. Follow the listed garments over the cover. One person, no collage. Preserve natural features, age ${m.age || "as shown"}, height ${m.height || "as shown"}, weight ${m.weight || "as shown"}. Background: ${settings231[bg.value]}. Pose: ${pose.value}. Show footwear. Garments: ${chosen.map((x) => x.i.item_id + " " + x.i.name + (x.optional ? " (optional)" : "")).join("; ")}. Use supplied garment references; do not invent accessories. This is a styling visualization, not a fit guarantee.`;
+      invalidate();
+      prompt.value = `Create a realistic full-length 2:3 fashion portrait for DrAIn look ${l.look_id} ${l.name}. Use the face for identity.${tmpBody.files.length||(!temp.files.length&&m.body)?" Use the full-length photo for proportions.":""}${cover?" The cover is for styling only. Follow the listed garments over the cover.":""} One person, no collage. Preserve natural features, age ${m.age || "as shown"}, height ${m.height || "as shown"}, weight ${m.weight || "as shown"}. Background: ${settings231[bg.value]}. Pose: ${pose.value}. Frame the whole person from head to toe with space below both shoes. Garments: ${chosen.map((x) => x.i.item_id + " " + x.i.name + (x.optional ? " (optional)" : "")).join("; ")}. Use supplied garment references; do not invent accessories. This is a styling visualization, not a fit guarantee.`;
     }
     bg.onchange = pose.onchange = update;
     update();
@@ -5189,7 +5238,14 @@ function virtualView(body, l, kind) {
           msg.textContent = "Select and copy the prompt manually.";
         }
       }),
-      btn("Export reference sheet", async () => {
+      prepare,status,result);
+    async function buildSheet(){
+        invalidate();
+        const attempt=serial,live=()=>valid()&&attempt===serial;
+        prepare.disabled=true;
+        status.textContent="Preparing private sheet…";
+        let c;
+
         try {
           const m = prefs.ai_model || {};
           if (!m.face&&!temp.files.length)
@@ -5209,8 +5265,7 @@ function virtualView(body, l, kind) {
               };
             }),
           ];
-          const c = document.createElement("canvas");
-          update();
+          c = document.createElement("canvas");
           const test=c.getContext("2d");test.font="22px sans-serif";
           const lines=[""];
           for(const word of prompt.value.split(/\s+/)){
@@ -5222,6 +5277,7 @@ function virtualView(body, l, kind) {
           c.width = 1200;
           c.height = header + Math.ceil(refs.length / 3) * 390;
           const ctx = c.getContext("2d");
+          if(!ctx) throw Error("Cannot prepare the preview. Close other tabs and try again.");
           ctx.fillStyle = "#fff";
           ctx.fillRect(0, 0, c.width, c.height);
           ctx.fillStyle = "#183347";
@@ -5233,46 +5289,57 @@ function virtualView(body, l, kind) {
           );
           ctx.font="22px sans-serif";
           lines.forEach((line,n)=>ctx.fillText(line,25,82+n*30,1140));
+          const missing=[];
           for (let n = 0; n < refs.length; n++) {
+            if(!live())return;
+            status.textContent="Preparing photo "+(n+1)+" of "+refs.length+"…";
             const r = refs[n],
               x = (n % 3) * 400,
               y = header + Math.floor(n / 3) * 390;
             ctx.font = "18px sans-serif";
             ctx.fillText(r.label.slice(0, 38), x + 12, y + 365);
-            if (!r.path&&!r.local) {
-              ctx.fillText("Photo unavailable", x + 12, y + 100);
-              continue;
-            }
-            if(r.local&&(!["image/jpeg","image/png","image/webp"].includes(r.local.type)||r.local.size>10485760))throw Error("Use JPEG, PNG or WebP up to 10 MB.");if(!valid()||(!r.local&&!r.path.startsWith(uid+"/")))throw Error("Invalid private reference"); const a = r.local?{data:r.local}:await db.storage.from("buddai-photos").download(r.path);
-            if (a.error) throw a.error;
-            const u = URL.createObjectURL(a.data);
-            try {
-              const im = new Image();
-              im.src = u;
-              await im.decode();
-              const scale = Math.min(376 / im.width, 335 / im.height);
-              ctx.drawImage(
-                im,
-                x + (400 - im.width * scale) / 2,
-                y,
-                im.width * scale,
-                im.height * scale,
-              );
-            } finally {
-              URL.revokeObjectURL(u);
+            try{
+              if(r.local&&(!["image/jpeg","image/png","image/webp"].includes(r.local.type)||r.local.size>10485760))throw Error("Choose JPEG, PNG or WebP up to 10 MB.");
+              const blob=r.local||await privateBlob(r.path,uid);
+              if(!live())return;
+              const u=URL.createObjectURL(blob);
+              try{
+                const im=new Image();im.src=u;await im.decode();
+                const scale=Math.min(376/im.width,335/im.height);
+                ctx.drawImage(im,x+(400-im.width*scale)/2,y+(335-im.height*scale)/2,im.width*scale,im.height*scale);
+              }finally{URL.revokeObjectURL(u)}
+            }catch(err){
+              if(n===0||r.local||r.label==="Body · proportions")throw Error(r.label+" unavailable. Check the photo and connection, then retry. "+err.message);
+              missing.push(r.label);ctx.fillText("Photo unavailable",x+12,y+100);
             }
           }
-          if (!valid()) return;
-          const a = node("a", "");
-          a.href = c.toDataURL("image/jpeg", 0.9);
-          a.download = "DrAIn-" + l.look_id + "-reference.jpg";
-          a.click();
-          msg.textContent = "Attach the private sheet in ChatGPT. The directions are included.";
-        } catch (e) {
-          msg.textContent = e.message;
-        }
-      }),
-    );
+          if(!live())return;
+          const blob=await new Promise(resolve=>c.toBlob(resolve,"image/jpeg",0.92));
+          if(!blob)throw Error("Preview failed. Please retry.");
+          if(!live())return;
+          const name="DrAIn-"+l.look_id+"-reference.jpg";
+          previewURL=URL.createObjectURL(blob);urls.add(previewURL);
+          const img=node("img",""),download=node("a","Download JPEG"),actions=node("div","","actions232");
+          img.alt="Private reference sheet for "+l.name;img.src=previewURL;
+          await img.decode();if(!live())return;
+          download.href=previewURL;download.download=name;
+          const payload={files:[new File([blob],name,{type:"image/jpeg"})]};
+          const hint="On iPad, touch and hold the sheet to save or copy it.";
+          const share=btn("Share or save",async()=>{
+            if(!live())return;
+            try{await navigator.share(payload)}
+            catch(err){if(err.name!=="AbortError")status.textContent="Sharing unavailable. "+hint}
+          });
+          share.type="button";
+          try{if(navigator.share&&(!navigator.canShare||navigator.canShare(payload)))actions.append(share)}catch{}
+          actions.append(download);
+          status.textContent="Private preview ready. "+hint;
+          if(missing.length)result.append(node("strong","Missing photos · "+missing.join(", ")+". Check before sharing."));
+          result.append(actions,img,node("div","Attach this sheet in ChatGPT and ask it to create the portrait described above.","muted"));
+          status.scrollIntoView({block:"center"});
+        }catch(e){if(live())status.textContent=e.message||"Preview failed. Please retry."}
+        finally{if(c)c.width=c.height=1;if(live())prepare.disabled=false}
+    }
     body.dataset.setting = bg.value;
     bg.addEventListener("change", () => (body.dataset.setting = bg.value));
   }
@@ -5288,16 +5355,22 @@ function virtualView(body, l, kind) {
   const save = btn("Save photograph", async () => {
     save.disabled = true;
     try {
-      const path = await upload231(
-        file.files[0],
-        uid + "/outfit-visuals/" + crypto.randomUUID(),
-      );
-      if (!valid()) return;
+      msg.textContent="Checking photograph…";
+      const chosenFile=file.files[0],hash=await validatedPhoto(chosenFile);
+      for(const rec of (prefs.virtual_images||{})[key]||[]){
+        if(!valid())return;
+        const old=rec.sha256||rec.path.match(/studio-([a-f0-9]{64})[.]jpg$/)?.[1]||await digest(await privateBlob(rec.path,uid));
+        if(hash===old)throw Error("This photograph is already saved for this look.");
+      }
+      if(!valid())return;
+      msg.textContent="Saving photograph…";
+      const path=await storeUnique(chosenFile,uid+"/outfit-visuals/"+hash,hash,uid);
+      if(!valid())return;
       const all = { ...(prefs.virtual_images || {}) };
       all[key] = [
         ...(all[key] || []),
         {
-          path,
+          path,sha256:hash,
           label:
             kind === "ai"
               ? "AI-generated · " + body.dataset.setting
@@ -5306,7 +5379,7 @@ function virtualView(body, l, kind) {
         },
       ];
       await saveShoppingPrefs({ virtual_images: all });
-      if (valid()) virtualView(body, l, kind);
+      if (valid()) virtualView(body, l, kind, selected);
     } catch (e) {
       msg.textContent = e.message;
     } finally {
@@ -5906,7 +5979,7 @@ function refreshPhotoState(id){
  if(x)x.photo_status=actual(x)?'actual_approved':photos('garment',id).some(p=>p.approved&&p.photo_type==='reference')?'reference_approved':'pending'
 }
 async function snapshot231(){
- const uid=userId,g=generation,pack={version:"2.3.1",exported_at:new Date().toISOString()};
+ const uid=userId,g=generation,pack={version:"2.3.2",exported_at:new Date().toISOString()};
  try{
  for(const [table,keys] of Object.entries({buddai_profiles:['user_id'],wardrobe_items:['item_id'],looks:['look_id'],look_components:['look_id','item_id'],garment_photos:['photo_id'],inspiration_photos:['photo_id'],wardrobe_events:['event_id'],wear_history:['wear_id']})){
  const rows=pack[table]=[];
